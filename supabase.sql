@@ -19,6 +19,10 @@ create index if not exists comments_page_idx on public.comments (page, created_a
 
 alter table public.comments enable row level security;
 
+-- Cấp quyền rõ ràng cho khách truy cập qua link (cần khi tắt "Grant API access to new tables automatically")
+grant usage on schema public to anon;
+grant select, insert on public.comments to anon;
+
 -- Người có link được đọc bình luận
 create policy "comments_read" on public.comments
   for select to anon using (true);
