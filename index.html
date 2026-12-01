@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quy trình tư vấn và chốt sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-soft:#F4ECD0; --ink:#1F2328; --ink-2:#4A5059; --bg:#FAF9F6; --card:#FFFFFF; --line:#E4E0D6;
+  --th:#F3F0E8; --track:#EEEEEE; --hdr-bg:#1F2328; --hdr-ink:#FFFFFF; --hdr-sub:#D8D6CF;
+  --hot:#B3261E; --hot-bg:#FBEAE8; --warm:#9A6B00; --warm-bg:#FBF1DA; --cold:#2F5D8A; --cold-bg:#E7EEF6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 56px}
+header{background:#FFFFFF;color:var(--ink);border-bottom:4px solid var(--gold)}
+header .wrap{padding-top:32px;padding-bottom:28px}
+header .kicker{color:#9A7B12;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+header h1{margin:6px 0 6px;font-size:28px;line-height:1.25}
+header p{margin:0;color:var(--ink-2)}
+section{padding-top:36px}
+.step-h{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.step-h .n{flex:none;font-weight:700;color:var(--gold);font-size:13px;letter-spacing:.05em}
+h2{font-size:21px;margin:0}
+h3{font-size:15px;margin:20px 0 8px}
+p{margin:6px 0}
+.muted{color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+ul,ol{margin:6px 0;padding-left:20px} li{margin-bottom:4px}
+.note{font-size:13px;color:var(--ink-2);margin-top:8px}
+/* Diagrams */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.s-box{fill:var(--card);stroke:var(--line);stroke-width:1.25}
+.s-acc{fill:var(--gold-soft);stroke:var(--gold);stroke-width:2}
+.s-dark{fill:var(--hdr-bg)}
+.s-line{fill:none;stroke:var(--ink-2);stroke-width:1.25}
+.s-dash{fill:none;stroke:var(--ink-2);stroke-width:1.25;stroke-dasharray:4 4}
+.s-head{fill:var(--ink-2)}
+.t-1{fill:var(--ink);font-size:13px;font-weight:600}
+.t-2{fill:var(--ink-2);font-size:11.5px}
+.t-n{fill:var(--gold);font-size:12px;font-weight:700}
+.t-w{fill:#FFFFFF;font-size:13px;font-weight:600}
+.s-step{fill:var(--th);stroke:var(--line)}
+/* Customer map */
+.layer{border-top:4px solid var(--gold)}
+.layer.de{border-top-color:var(--cold)} .layer.l2{border-top-color:var(--ink-2)} .layer.l3{border-top-color:var(--ink)}
+.layer h4{margin:0 0 6px;font-size:15px}
+.layer ul{padding-left:0;list-style:none;font-size:14px}
+.layer li{padding:4px 0;border-top:1px solid var(--line);margin:0}
+.layer li:first-child{border-top:0}
+.code{display:inline-block;min-width:32px;font-weight:700;font-size:12px}
+.pk{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:2px 6px;margin:0 -6px;border-radius:6px}
+.pk:hover{background:var(--gold-soft)}
+.pk:focus-visible{outline:2px solid var(--gold)}
+.pk.on{background:var(--gold-soft);font-weight:600}
+.plan{margin-top:14px;border:2px solid var(--gold);scroll-margin-top:12px}
+h3[id]{scroll-margin-top:12px}
+.plan-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.plan-h b{font-size:18px;flex:1}
+.plan-h button,.plan .go{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.plan .go{background:var(--gold);border-color:var(--gold);color:#1F2328;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.facts div{background:var(--th);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.facts span{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.plan h5{margin:14px 0 4px;font-size:14px}
+.plan ol li{font-size:14px}
+/* Directions */
+.prio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media(max-width:760px){.prio{grid-template-columns:1fr}}
+.prio div{border-left:4px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px}
+.prio b{display:block;font-size:14.5px}
+.msg{background:var(--gold-soft);color:var(--ink);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 16px;margin:12px 0}
+.msg span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9A7B12;font-weight:600}
+.msg b{font-size:16px}
+.dir{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:760px){.dir{grid-template-columns:1fr}}
+.dir .card{padding:14px;border-top:4px solid var(--gold)}
+.dir .card.de{border-top-color:var(--cold)}
+.dir .card.x{border-top-color:var(--ink-2)}
+.dir h4{margin:0;font-size:16px}
+.dir .tag{font-size:12px;color:var(--ink-2)}
+.dir dl{margin:8px 0 0;font-size:13.5px}
+.dir dt{font-weight:600;font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.dir dd{margin:2px 0 0}
+/* Sources */
+.src{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:760px){.src{grid-template-columns:1fr}}
+.src .card{padding:12px 14px}
+.src .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.src .top b{font-size:14.5px}
+.pill{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.hot{background:var(--hot-bg)} .pill.warm{background:var(--warm-bg)} .pill.cold{background:var(--cold-bg)}
+.band[data-tip]{position:relative;cursor:help}
+.band[data-tip]:hover::after,.band[data-tip]:focus::after{content:attr(data-tip);white-space:pre-line;position:absolute;left:0;top:calc(100% + 6px);width:260px;background:#1F2328;color:#FFFFFF;font-weight:400;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:8px;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.pill[data-tip]{position:relative;cursor:help}
+.pill[data-tip]:hover::after,.pill[data-tip]:focus::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 6px);width:250px;background:#1F2328;color:#FFFFFF;font-weight:400;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:8px;z-index:10;white-space:pre-line;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.pill[data-tip]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.src p{font-size:13.5px;margin:4px 0 0}
+.src p.k{color:var(--ink-2)}
+.src ol{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.src ol li{margin-bottom:2px}
+/* Score */
+.band{border-radius:10px;padding:12px 14px}
+.band.hot{background:var(--hot-bg)} .band.warm{background:var(--warm-bg)} .band.cold{background:var(--cold-bg)}
+.band b{display:block}
+.hot{color:var(--hot)} .warm{color:var(--warm)} .cold{color:var(--cold)}
+.band p{font-size:14px;color:var(--ink)}
+.calc{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-size:14px;color:var(--ink)}
+select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.result{position:sticky;top:12px;align-self:start}
+.score{font-size:36px;font-weight:700;line-height:1}
+.score small{font-size:15px;color:var(--ink-2);font-weight:500}
+.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.verdict{margin:10px 0 4px;font-size:18px;font-weight:700}
+.result ul{font-size:14px}
+/* DISC */
+.disc{display:grid;grid-template-columns:28px 1fr 1fr;grid-template-rows:auto auto auto;gap:8px;align-items:stretch}
+.disc .ax-y{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--ink-2)}
+.disc .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13.5px}
+.disc .q b{display:block;font-size:15px}
+.disc .q .sig{color:var(--ink-2);font-size:12.5px;display:block;margin-bottom:4px}
+.disc .ax-x{grid-column:2/4;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+@media(max-width:600px){.disc{grid-template-columns:1fr}.disc .ax-y,.disc .ax-x{display:none}}
+.disc .q.qd{border-top:4px solid var(--hot)} .disc .q.qi{border-top:4px solid var(--gold)} .disc .q.qs{border-top:4px solid var(--cold)} .disc .q.qc{border-top:4px solid var(--ink-2)}
+.qz{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}
+@media(max-width:900px){.qz{grid-template-columns:1fr}}
+.qz-list{display:grid;gap:10px}
+.qz-q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.qz-q legend{font-weight:600;font-size:14.5px;padding:0}
+.qz-q .ch{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9A7B12;margin-left:6px}
+.qz-q fieldset{border:0;margin:0;padding:0}
+.qz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+@media(max-width:600px){.qz-opts{grid-template-columns:1fr}}
+.qz-opts label{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;cursor:pointer;line-height:1.45}
+.qz-opts label:hover{border-color:var(--gold)}
+.qz-opts input{margin-top:3px;accent-color:#B8962E}
+.qz-opts label:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.qz-skip{font-size:12.5px;color:var(--ink-2);margin-top:6px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.qz-res{position:sticky;top:12px}
+.qz-count{font-size:13px;color:var(--ink-2)}
+.qz-count span{font-size:22px;font-weight:700;color:var(--ink)}
+.qz-bars{margin:10px 0}
+.qz-bar{display:grid;grid-template-columns:96px 1fr 18px;gap:8px;align-items:center;font-size:13px;margin-bottom:6px}
+.qz-bar .tr{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.qz-bar .tr i{display:block;height:100%;width:0;transition:width .2s}
+.qz-bar.top{font-weight:700}
+.qz-res .qz-out{margin-top:6px}
+.qz-out ul{margin:6px 0 0;padding-left:18px}
+.qz-act button,.qz-out button{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:8px 8px 0 0}
+
+.qz-out{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--th);font-size:14px}
+.qz-out b{font-size:16px;color:var(--ink)}
+.qz-out button{font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:8px 8px 0 0}
+.dg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.dg{grid-template-columns:1fr}}
+.dg .card{border-top:4px solid var(--gold);scroll-margin-top:12px}
+.dg .gd{border-top-color:var(--hot)} .dg .gs{border-top-color:var(--cold)} .dg .gc{border-top-color:var(--ink-2)}
+.dg .card.flash{box-shadow:0 0 0 3px var(--gold)}
+.dg h4{margin:0 0 4px;font-size:16px}
+.dg dl{margin:0;font-size:13.5px}
+.dg dt{font-weight:600;font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.dg dd{margin:2px 0 0}
+.qt{list-style:none;padding:0;margin:2px 0 0}
+.qt li{display:inline-block;background:var(--th);border-radius:6px;padding:2px 8px;margin:0 4px 4px 0;font-style:italic}
+.why{border-bottom:1.5px dotted #B8962E;cursor:help;border-radius:2px}
+.why:hover,.why:focus{background:var(--gold-soft);outline:none}
+.whypop{position:absolute;z-index:40;width:300px;max-width:calc(100vw - 24px);background:#FFFFFF;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;box-shadow:0 8px 24px rgba(31,35,40,.14)}
+.whypop b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9A7B12;margin-bottom:2px}
+.info .card{position:relative}
+.info .when{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9A7B12;margin-bottom:4px}
+.info b{display:block;font-size:15px}
+.info ul{font-size:13.5px;padding-left:18px}
+.tact{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:760px){.tact{grid-template-columns:1fr}}
+.tact>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.tact b{display:block;font-size:14.5px}
+.tact span{display:block;color:var(--ink-2);margin:2px 0 6px}
+.tact q{display:block;border-left:3px solid var(--gold);padding:4px 10px;background:var(--th);border-radius:0 6px 6px 0;font-style:italic;quotes:"\201C" "\201D"}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border:1.5px solid var(--gold);border-radius:3px}
+a.xref{color:#8A6A0A;text-decoration:underline;text-decoration-color:rgba(212,175,55,.6);text-underline-offset:2px;font-weight:600}
+a.xref:hover{text-decoration-color:#8A6A0A;background:var(--gold-soft)}
+.flash{box-shadow:0 0 0 3px var(--gold)!important;border-radius:10px;transition:box-shadow .3s}
+.field .hint{display:block;font-size:12.5px;color:var(--ink-2);margin:-2px 0 5px;line-height:1.4}
+.tblock{border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#FFFDF6}
+.tblock>b{display:block;font-size:14px}
+.tblock>.hint{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.say{border-left:3px solid var(--gold);background:var(--card);padding:6px 12px;margin:6px 0;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 14px;font-size:14px}
+.pair div{padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.pair div:nth-child(even){border-top:0;padding-top:0}}
+footer{margin-top:36px;font-size:13px;color:var(--ink-2)}
+@media print{.result{position:static}}
+/* E-book sidebar */
+header .wrap{max-width:1240px}
+.book{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:268px minmax(0,1fr);gap:32px}
+.mainc{max-width:none;margin:0;padding:0 0 56px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0 24px}
+.toc-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.toc-x{display:none}
+.toc-prog{height:4px;background:var(--track);border-radius:2px;margin:10px 0 12px;overflow:hidden}
+.toc-prog i{display:block;height:100%;width:0;background:var(--gold)}
+.toc nav{display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.toc a{display:flex;gap:8px;align-items:baseline;padding:7px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:1.35}
+.toc a em{font-style:normal;font-weight:700;font-size:12px;color:var(--gold);min-width:12px}
+.toc a.sub{padding-left:32px;font-size:13px}
+.toc a:hover{color:var(--ink);background:var(--gold-soft)}
+.toc a.on{color:var(--ink);font-weight:600;border-left-color:var(--gold);background:var(--gold-soft)}
+.toc .grp .row{display:flex;align-items:stretch}
+.toc .grp .row a{flex:1}
+.toc a.pon{color:var(--ink);font-weight:600}
+.toc .tg{flex:none;width:30px;border:0;background:transparent;cursor:pointer;position:relative;border-radius:6px}
+.toc .tg:hover{background:var(--gold-soft)}
+.toc .tg:focus-visible{outline:2px solid var(--gold)}
+.toc .tg::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(-45deg);transition:transform .2s}
+.toc .grp.open .tg::before{transform:rotate(45deg);margin-top:-6px}
+.toc .subs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s}
+.toc .grp.open .subs{grid-template-rows:1fr}
+.toc .subs>div{overflow:hidden;display:flex;flex-direction:column}
+.toc-btn{display:none}
+section{scroll-margin-top:12px}
+@media(max-width:1099px){
+  .book{display:block}
+  .toc{position:fixed;inset:0 auto 0 0;width:280px;max-width:85vw;max-height:none;height:100vh;z-index:20;background:var(--card);border-right:1px solid var(--line);padding:20px 16px;transform:translateX(-105%);transition:transform .2s;box-shadow:none}
+  .toc.open{transform:none}
+  .toc-x{display:inline-block;font:inherit;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .toc-btn{display:block;position:fixed;right:16px;bottom:16px;z-index:15;font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:0;background:var(--hdr-bg);color:var(--hdr-ink);cursor:pointer}
+}
+@media print{.toc,.toc-btn{display:none}.book{display:block}}
+
+/* ===== Comments ===== */
+.cmt-fab{position:fixed;right:16px;bottom:16px;z-index:25;display:flex;gap:8px}
+.cmt-fab button{display:flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;border:1.5px solid var(--gold);background:#FFFFFF;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(31,35,40,.12)}
+.cmt-fab button svg{width:18px;height:18px;flex:none}
+.cmt-fab button.on{background:var(--gold);color:#1F2328}
+.cmt-fab .badge{min-width:20px;height:20px;border-radius:10px;background:var(--hdr-bg);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+@media(max-width:1099px){.cmt-fab{bottom:68px}}
+body.cmt-on .mainc{cursor:text}
+.cmt-banner{position:fixed;top:0;left:0;right:0;z-index:24;background:var(--gold);color:#1F2328;font-size:14px;font-weight:600;text-align:center;padding:8px 12px;display:none}
+body.cmt-on .cmt-banner{display:block}
+mark.cmt-hl{background:rgba(212,175,55,.32);color:inherit;border-bottom:2px solid var(--gold);cursor:pointer;padding:0}
+mark.cmt-hl.act{background:rgba(212,175,55,.6)}
+.cmt-pop{position:absolute;z-index:45;width:320px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(31,35,40,.18);font-size:13.5px}
+.cmt-pop .q,.cmt-th .q{font-style:italic;color:var(--ink-2);border-left:3px solid var(--gold);padding:2px 8px;margin:0 0 8px;max-height:72px;overflow:auto}
+.cmt-pop input,.cmt-pop textarea,.cmt-th textarea{width:100%;font:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:8px;background:#FFFFFF;color:var(--ink)}
+.cmt-pop textarea,.cmt-th textarea{min-height:70px;resize:vertical}
+.cmt-btns{display:flex;gap:8px;justify-content:flex-end}
+.cmt-btns button,.cmt-th button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink);cursor:pointer}
+.cmt-btns button.pri,.cmt-th button.pri{background:var(--gold);border-color:var(--gold);color:#1F2328}
+.cmt-panel{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:92vw;z-index:30;background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(31,35,40,.1);transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+.cmt-panel.open{transform:none}
+.cmt-ph{padding:14px 16px;border-bottom:1px solid var(--line);background:#FFFFFF}
+.cmt-ph .t{display:flex;justify-content:space-between;align-items:center}
+.cmt-ph b{font-size:16px}
+.cmt-ph button{font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;border:1.5px solid var(--line);background:#FFFFFF;cursor:pointer;color:var(--ink)}
+.cmt-tabs{display:flex;gap:6px;margin-top:10px}
+.cmt-tabs button.on{background:var(--gold-soft);border-color:var(--gold)}
+.cmt-mode{font-size:12px;color:var(--ink-2);margin-top:8px}
+.cmt-mode.local{color:var(--hot)}
+.cmt-list{flex:1;overflow:auto;padding:12px 16px}
+.cmt-th{background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.cmt-th.act{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.cmt-th .sec{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9A7B12;margin-bottom:4px;cursor:pointer}
+.cmt-c{padding:6px 0;border-top:1px solid var(--line)}
+.cmt-c:first-of-type{border-top:0}
+.cmt-c .who{font-weight:600}
+.cmt-c .when{font-size:12px;color:var(--ink-2);margin-left:6px}
+.cmt-c .body{white-space:pre-wrap;margin-top:2px}
+.cmt-th .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cmt-th .reply{display:none;margin-top:8px}
+.cmt-th.replying .reply{display:block}
+.cmt-th.done{opacity:.75}
+.cmt-empty{color:var(--ink-2);font-size:13.5px;text-align:center;margin-top:30px}
+.cmt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--hdr-bg);color:#FFFFFF;font-size:13.5px;padding:8px 14px;border-radius:8px;display:none}
+@media print{.cmt-fab,.cmt-panel,.cmt-banner{display:none}mark.cmt-hl{background:none;border:0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Hùng Anh Group · Đào tạo tư vấn viên</div>
+  <h1>Quy trình tư vấn và chốt sale</h1>
+  <p>Tài liệu đào tạo nội bộ dành cho tư vấn viên tuyển sinh du học nghề và lao động Đức.</p>
+</div></header>
+
+<div class="book">
+<aside class="toc" id="toc" aria-label="Mục lục">
+  <div class="toc-h"><span>Mục lục</span><button type="button" class="toc-x" id="tocClose" aria-label="Đóng mục lục">Đóng</button></div>
+  <div class="toc-prog"><i id="prog"></i></div>
+  <nav>
+    <div class="grp"><div class="row"><a href="#tong-quan">Tổng quan quy trình</a></div></div>
+    <div class="grp"><div class="row"><a href="#b1"><em>1</em>Tiếp nhận khách, nguồn khách</a></div></div>
+    <div class="grp"><div class="row"><a href="#b2"><em>2</em>Phân loại chân dung</a></div></div>
+    <div class="grp has"><div class="row"><a href="#b3"><em>3</em>Nhu cầu và tính cách</a><button type="button" class="tg" aria-expanded="false" aria-label="Mở rộng mục 3"></button></div><div class="subs"><div><a href="#b3-1" class="sub">3.1 Khai thác nhu cầu</a><a href="#ky-nang" class="sub">3.2 Nhận diện tính cách</a><a href="#nhan-dien-nhanh" class="sub">Nhận diện nhanh</a></div></div></div>
+    <div class="grp has"><div class="row"><a href="#b4"><em>4</em>Thu thập thông tin, hồ sơ</a><button type="button" class="tg" aria-expanded="false" aria-label="Mở rộng mục 4"></button></div><div class="subs"><div><a href="#b4-1" class="sub">4.1 Thông tin cần có</a><a href="#b4-2" class="sub">4.2 Cách xin khéo léo</a><a href="#b4-3" class="sub">4.3 Kiểm tra trước bước 5</a></div></div></div>
+    <div class="grp"><div class="row"><a href="#b5"><em>5</em>Đánh giá tiềm năng</a></div></div>
+    <div class="grp has"><div class="row"><a href="#b6"><em>6</em>Tư vấn hướng đi</a><button type="button" class="tg" aria-expanded="false" aria-label="Mở rộng mục 6"></button></div><div class="subs"><div><a href="#uu-tien" class="sub">Thứ tự ưu tiên</a><a href="#doi-tuong" class="sub">Đối tượng mục tiêu</a></div></div></div>
+    <div class="grp has"><div class="row"><a href="#b7"><em>7</em>Xử lý từ chối</a><button type="button" class="tg" aria-expanded="false" aria-label="Mở rộng mục 7"></button></div><div class="subs"><div><a href="#b7-1" class="sub">Tình huống thường gặp</a></div></div></div>
+    <div class="grp"><div class="row"><a href="#b8"><em>8</em>Chốt sale</a></div></div>
+    <div class="grp"><div class="row"><a href="#b9"><em>9</em>Đồng hành sau khi ký</a></div></div>
+  </nav>
+</aside>
+<button type="button" class="toc-btn" id="tocOpen" aria-controls="toc">Mục lục</button>
+<main class="wrap mainc">
+
+<section id="tong-quan" style="padding-top:28px">
+  <p>Mỗi khách hàng đi qua 9 bước theo đúng thứ tự dưới đây. Nguyên tắc: <b>chưa xác định rõ nhu cầu thì chưa chốt</b>, và mỗi lần tiếp xúc chỉ chốt một bước tiếp theo.</p>
+  <figure class="fig" style="margin:12px 0 0">
+    <svg viewBox="0 0 760 340" role="img" aria-label="Quy trình tư vấn 9 bước">
+      <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker></defs>
+      <g class="s-line"><path d="M232 52H274" marker-end="url(#ar1)"/><path d="M484 52H526" marker-end="url(#ar1)"/><path d="M232 148H274" marker-end="url(#ar1)"/><path d="M484 148H526" marker-end="url(#ar1)"/><path d="M232 244H274" marker-end="url(#ar1)"/><path d="M484 244H526" marker-end="url(#ar1)"/><path d="M632 80V100H128V118" marker-end="url(#ar1)"/><path d="M632 176V196H128V214" marker-end="url(#ar1)"/></g>
+      <g><rect x="24" y="24" width="208" height="56" rx="8" class="s-box"/><text x="38" y="46" class="t-n">BƯỚC 1</text><text x="38" y="66" class="t-1">Tiếp nhận khách</text></g>
+      <g><rect x="276" y="24" width="208" height="56" rx="8" class="s-box"/><text x="290" y="46" class="t-n">BƯỚC 2</text><text x="290" y="66" class="t-1">Phân loại chân dung</text></g>
+      <g><rect x="528" y="24" width="208" height="56" rx="8" class="s-box"/><text x="542" y="46" class="t-n">BƯỚC 3</text><text x="542" y="66" class="t-1">Nhu cầu, tính cách</text></g>
+      <g><rect x="24" y="120" width="208" height="56" rx="8" class="s-box"/><text x="38" y="142" class="t-n">BƯỚC 4</text><text x="38" y="162" class="t-1">Thu thập hồ sơ</text></g>
+      <g><rect x="276" y="120" width="208" height="56" rx="8" class="s-box"/><text x="290" y="142" class="t-n">BƯỚC 5</text><text x="290" y="162" class="t-1">Đánh giá tiềm năng</text></g>
+      <g><rect x="528" y="120" width="208" height="56" rx="8" class="s-box"/><text x="542" y="142" class="t-n">BƯỚC 6</text><text x="542" y="162" class="t-1">Tư vấn hướng đi</text></g>
+      <g><rect x="24" y="216" width="208" height="56" rx="8" class="s-box"/><text x="38" y="238" class="t-n">BƯỚC 7</text><text x="38" y="258" class="t-1">Xử lý từ chối</text></g>
+      <g><rect x="276" y="216" width="208" height="56" rx="8" class="s-acc"/><text x="290" y="238" class="t-n">BƯỚC 8</text><text x="290" y="258" class="t-1">Chốt sale</text></g>
+      <g><rect x="528" y="216" width="208" height="56" rx="8" class="s-box"/><text x="542" y="238" class="t-n">BƯỚC 9</text><text x="542" y="258" class="t-1">Đồng hành sau khi ký</text></g>
+      <g><rect x="24" y="296" width="712" height="30" rx="6" fill="var(--gold-soft)"/><text x="380" y="316" text-anchor="middle" class="t-2" style="fill:var(--ink)">Từ bước 4 trở đi: tư vấn theo nhóm tính cách đã nhận diện ở bước 3</text></g>
+    </svg>
+  </figure>
+</section>
+
+<section id="b1">
+  <div class="step-h"><span class="n">BƯỚC 1</span><h2>Tiếp nhận khách và xác định nguồn</h2></div>
+  <p class="muted">Nguồn khách được xác định ngay từ thông tin khách gửi đến, không cần hỏi lại: kênh nhắn tin (trang Facebook, TikTok, Zalo OA), form hoặc mã QR đã gắn mã nguồn, tên người giới thiệu trong tin nhắn, hoặc danh sách khách từ hội thảo. Nguồn khách quyết định mức độ tin tưởng ban đầu và cách phản hồi đầu tiên. Chỉ hỏi khéo trong lúc trò chuyện khi không xác định được, thường là khách gọi hotline.</p>
+  <div class="src">
+    <div class="card"><div class="top"><b>Được giới thiệu</b><span class="pill warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: đã tin tưởng nhờ người quen, chưa rõ nhu cầu và hồ sơ. Chấm lại ở bước 5.">Loại B</span></div>
+      <p class="k">Đã tin tưởng nhờ người quen, ít khi hỏi giá ngay.</p>
+      <ol><li>Cảm ơn, hỏi tên người giới thiệu, ghi vào hệ thống CRM.</li><li>Gọi <span class="why" tabindex="0" data-why="Theo nhịp vận hành trong kế hoạch tiếp cận B2C của HA: hồ sơ mới được gọi lại trong 24 giờ. Sau khoảng một ngày, khách bắt đầu quên nội dung đã trao đổi và chuyển sang tìm hiểu nơi khác.">trong 24 giờ</span>, mở đầu bằng tên người giới thiệu.</li><li>Hỏi 2 câu sàng lọc để phân loại chân dung (<a class="xref" href="#b2">bước 2</a>).</li><li>Đặt lịch tư vấn có người quyết định.</li><li>Cập nhật kết quả cho người giới thiệu sau buổi đầu.</li></ol></div>
+    <div class="card"><div class="top"><b>Facebook, TikTok (tin nhắn)</b><span class="pill cold" tabindex="0" data-tip="Loại C: mới tìm hiểu, khả năng chốt trong ngắn hạn thấp. Không thúc ép, chăm sóc định kỳ cho đến khi đủ điều kiện.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: mới tìm hiểu, chưa rõ trình độ tiếng và tài chính. Chấm lại ở bước 5.">Loại C</span></div>
+      <p class="k">Xem video hoặc quảng cáo, thường hỏi giá ngay. Tỷ lệ hỏi thử cao.</p>
+      <ol><li>Phản hồi <span class="why" tabindex="0" data-why="Khách nhắn tin qua mạng thường hỏi nhiều đơn vị cùng lúc, nơi trả lời trước có lợi thế lớn. Nghiên cứu của Harvard Business Review (2011) cho thấy doanh nghiệp liên hệ trong giờ đầu có khả năng nắm được nhu cầu khách cao hơn khoảng 7 lần so với liên hệ muộn hơn.">trong 1 giờ</span>: chào, cảm ơn, hỏi khách quan tâm chương trình nào.</li><li>Hỏi <span class="why" tabindex="0" data-why="Hai câu (đang ở Việt Nam hay ở Đức, trình độ tiếng Đức) đủ để xếp khách vào đúng nhóm chân dung, mà không khiến khách ngại vì bị hỏi quá nhiều ngay từ đầu.">2 câu sàng lọc</span>: đang ở đâu, trình độ tiếng Đức.</li><li>Khách hỏi giá: đưa khoảng chi phí theo hướng đi, giải thích cần trao đổi thêm để báo chính xác.</li><li>Xin số điện thoại hoặc Zalo, hẹn giờ gọi <span class="why" tabindex="0" data-why="Đủ thời gian để hỏi sàng lọc và nắm nhu cầu cơ bản. Một cuộc gọi ngắn, có giờ hẹn rõ ràng, khách dễ đồng ý hơn một buổi tư vấn dài.">10 đến 15 phút</span>.</li><li>Gọi đúng hẹn, chuyển sang <a class="xref" href="#b2">bước 2</a> và 3.</li></ol></div>
+    <div class="card"><div class="top"><b>Bình luận, livestream</b><span class="pill cold" tabindex="0" data-tip="Loại C: mới tìm hiểu, khả năng chốt trong ngắn hạn thấp. Không thúc ép, chăm sóc định kỳ cho đến khi đủ điều kiện.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: hỏi công khai, chưa có thông tin cá nhân. Chấm lại ở bước 5.">Loại C</span></div>
+      <p class="k">Hỏi công khai, ngại trao đổi chi tiết trước nhiều người.</p>
+      <ol><li>Trả lời ngắn công khai, không nêu giá.</li><li>Nhắn tin riêng <span class="why" tabindex="0" data-why="Khách nhắn tin qua mạng thường hỏi nhiều đơn vị cùng lúc, nơi trả lời trước có lợi thế lớn. Nghiên cứu của Harvard Business Review (2011) cho thấy doanh nghiệp liên hệ trong giờ đầu có khả năng nắm được nhu cầu khách cao hơn khoảng 7 lần so với liên hệ muộn hơn.">trong 1 giờ</span>.</li><li>Tiếp tục theo kịch bản tin nhắn Facebook, TikTok.</li></ol></div>
+    <div class="card"><div class="top"><b>Hotline, Zalo trực tiếp</b><span class="pill warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: đã tìm hiểu trước, nhu cầu rõ, chưa kiểm tra hồ sơ. Chấm lại ở bước 5.">Loại B</span></div>
+      <p class="k">Đã tìm hiểu trước, có nhu cầu rõ ràng.</p>
+      <ol><li>Giới thiệu bản thân. Nếu chưa rõ khách biết HA qua đâu, hỏi khéo trong lúc trò chuyện.</li><li>Hỏi sàng lọc, phân loại chân dung.</li><li>Khai thác nhu cầu ngay trong cuộc gọi nếu khách có thời gian.</li><li>Đặt lịch tư vấn chi tiết có người quyết định.</li><li>Gửi tóm tắt cuộc gọi qua Zalo.</li></ol></div>
+    <div class="card"><div class="top"><b>Form, mã QR "Gửi chứng chỉ nhận đơn"</b><span class="pill hot" tabindex="0" data-tip="Loại A: khả năng chốt cao. Nhu cầu rõ, đủ hoặc gần đủ điều kiện, người quyết định đã tham gia. Ưu tiên xử lý trong ngày.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: đã có chứng chỉ hoặc hồ sơ, đang tìm đơn. Vẫn phải xác minh chứng chỉ trước khi giới thiệu đơn.">Loại A</span></div>
+      <p class="k">Đã có chứng chỉ hoặc hồ sơ, đang tìm đơn.</p>
+      <ol><li>Gọi xác nhận <span class="why" tabindex="0" data-why="Khách gửi chứng chỉ là khách đang chủ động tìm đơn. Theo kế hoạch B2C của HA, nhóm đã đỗ B1, B2 thường quyết định trong 1 đến 3 tuần; chờ càng lâu khách càng dễ nản hoặc chọn đơn vị khác.">trong ngày làm việc</span>.</li><li>Xác minh chứng chỉ: loại chứng chỉ, nơi thi, ngày thi, đủ 4 kỹ năng hay chưa; xin ảnh bản gốc.</li><li>Hỏi thông tin để đối chiếu đơn: tuổi, học vấn, ngành mong muốn, khu vực, thời điểm có thể bay.</li><li>Xác định người quyết định và khả năng tài chính.</li><li>Đối chiếu bảng đơn tuần. Khớp: giới thiệu 1 đến 2 đơn kèm thông tin doanh nghiệp, vị trí, lương, nơi ở. Chưa khớp: tư vấn hướng khác (<a class="xref" href="#b6">bước 6</a>).</li><li>Đặt lịch tư vấn chi phí và hợp đồng có người quyết định.</li></ol></div>
+    <div class="card"><div class="top"><b>Hội thảo, webinar, sự kiện tại trường</b><span class="pill warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: đã nắm thông tin chung, còn câu hỏi riêng. Chấm lại ở bước 5.">Loại B</span></div>
+      <p class="k">Đã nắm thông tin chung, còn câu hỏi riêng.</p>
+      <ol><li>Gọi <span class="why" tabindex="0" data-why="Theo nhịp vận hành trong kế hoạch tiếp cận B2C của HA: hồ sơ mới được gọi lại trong 24 giờ. Sau khoảng một ngày, khách bắt đầu quên nội dung đã trao đổi và chuyển sang tìm hiểu nơi khác.">trong 24 giờ</span>, nhắc lại câu hỏi khách đã đặt tại buổi.</li><li>Hỏi sàng lọc, phân loại chân dung.</li><li>Gửi tài liệu của buổi hội thảo.</li><li>Mời gặp tư vấn riêng tại văn phòng hoặc trực tuyến.</li></ol></div>
+    <div class="card"><div class="top"><b>Trung tâm đối tác chuyển sang</b><span class="pill warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận: đã được trung tâm tư vấn, cần kiểm tra hồ sơ. Chấm lại ở bước 5.">Loại B</span></div>
+      <p class="k">Đã được trung tâm tư vấn, quen giáo viên tại trung tâm.</p>
+      <ol><li>Nhận hồ sơ, xác nhận với giáo viên phụ trách tại trung tâm.</li><li>Thống nhất với trung tâm ai liên hệ học viên và vai trò của mỗi bên.</li><li>Kiểm tra hồ sơ, chứng chỉ, phân loại chân dung.</li><li>Tư vấn học viên, mời trung tâm cùng tham gia khi cần.</li><li>Cập nhật tiến độ cho cả học viên và trung tâm.</li></ol></div>
+    <div class="card"><div class="top"><b>Cộng đồng người Việt tại Đức</b><span class="pill warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Nguồn này: phân loại ban đầu khi tiếp nhận. Cần xử lý gấp vì giấy phép cư trú có thời hạn. Chấm lại ở bước 5.">Loại B</span></div>
+      <p class="k">Khách đang ở Đức, cần giải quyết nhanh.</p>
+      <ol><li>Phản hồi nhanh, hỏi thành phố đang ở và diện cư trú hiện tại.</li><li>Xác nhận ngày hết hạn giấy phép cư trú.</li><li>Chuyển hồ sơ cho đội HA tại Đức <span class="why" tabindex="0" data-why="Theo nhịp vận hành trong kế hoạch tiếp cận B2C của HA: hồ sơ mới được gọi lại trong 24 giờ. Sau khoảng một ngày, khách bắt đầu quên nội dung đã trao đổi và chuyển sang tìm hiểu nơi khác.">trong 24 giờ</span>.</li><li>Đội HA tại Đức đặt lịch gặp trực tiếp hoặc gọi video.</li></ol></div>
+  </div>
+  <p class="note">Ghi nguồn và người giới thiệu của từng khách vào hệ thống CRM. Sau mỗi quý, so sánh tỷ lệ chốt theo nguồn để phân bổ nguồn lực.</p>
+</section>
+
+
+<section id="b2">
+  <div class="step-h"><span class="n">BƯỚC 2</span><h2>Phân loại chân dung khách hàng</h2></div>
+  <p class="muted">Trong cuộc gọi xác nhận đầu tiên, dùng 2 câu hỏi sàng lọc: khách đang ở Việt Nam hay đã sang Đức, và trình độ tiếng Đức hiện tại. Từ đó xếp khách vào một chân dung. Với phụ huynh hoặc người thân, luôn phân loại theo người sẽ đi.</p>
+  <p><b>Chọn một chân dung để xem kế hoạch tư vấn chi tiết.</b></p>
+  <div class="grid g2">
+    <div class="card layer">
+      <h4>Đang ở Việt Nam</h4>
+      <ul>
+        <li><button type="button" class="pk" data-k="V1"><span class="code">V1</span>Học sinh lớp 10, 11 tìm hiểu sớm</button></li>
+        <li><button type="button" class="pk" data-k="V2"><span class="code">V2</span>Học sinh lớp 12, chưa học tiếng Đức</button></li>
+        <li><button type="button" class="pk" data-k="V3"><span class="code">V3</span>Lớp 12 hoặc mới tốt nghiệp, đang học A2, B1</button></li>
+        <li><button type="button" class="pk" data-k="V4"><span class="code">V4</span>Đã có B1, B2 và hồ sơ đầy đủ</button></li>
+        <li><button type="button" class="pk" data-k="V4a"><span class="code">V4a</span>Có B1 nhưng chưa đạt đủ 4 kỹ năng</button></li>
+        <li><button type="button" class="pk" data-k="V4b"><span class="code">V4b</span>Có B1 nhưng khả năng nghe, nói còn yếu</button></li>
+        <li><button type="button" class="pk" data-k="V5"><span class="code">V5</span>Sinh viên cao đẳng, đại học</button></li>
+        <li><button type="button" class="pk" data-k="V6"><span class="code">V6</span>Đã tốt nghiệp, làm trái ngành, muốn chuyển hướng</button></li>
+        <li><button type="button" class="pk" data-k="V7"><span class="code">V7</span>Người đi làm có tay nghề (bếp, xây dựng, điều dưỡng...)</button></li>
+        <li><button type="button" class="pk" data-k="V8"><span class="code">V8</span>Trên 30 tuổi, đã có gia đình</button></li>
+        <li><button type="button" class="pk" data-k="V9"><span class="code">V9</span>Từng trượt hoặc dừng hồ sơ ở đơn vị khác</button></li>
+        <li><button type="button" class="pk" data-k="V10"><span class="code">V10</span>Từng làm việc tại Nhật, Hàn, Đài Loan</button></li>
+        <li><button type="button" class="pk" data-k="V11"><span class="code">V11</span>Muốn học đại học nhưng không đủ điều kiện (quá năm, quá tuổi)</button></li>
+      </ul>
+    </div>
+    <div class="card layer de">
+      <h4>Đang ở Đức</h4>
+      <ul>
+        <li><button type="button" class="pk" data-k="D1"><span class="code">D1</span>Đang học tiếng, muốn chuyển sang học nghề</button></li>
+        <li><button type="button" class="pk" data-k="D2"><span class="code">D2</span>Đang học dự bị, đại học, muốn chuyển sang học nghề</button></li>
+        <li><button type="button" class="pk" data-k="D3"><span class="code">D3</span>Au pair, tình nguyện viên sắp hết hạn</button></li>
+        <li><button type="button" class="pk" data-k="D4"><span class="code">D4</span>Đang học nghề, muốn đổi ngành hoặc đổi nơi học</button></li>
+        <li><button type="button" class="pk" data-k="D5"><span class="code">D5</span>Đang đi làm, muốn đổi việc hoặc bảo lãnh người thân</button></li>
+        <li><button type="button" class="pk" data-k="D6"><span class="code">D6</span>Sang theo diện §17, đang tìm chỗ học nghề</button></li>
+        <li><button type="button" class="pk" data-k="D7"><span class="code">D7</span>Trượt kỳ thi đầu vào hoặc cuối khoá dự bị</button></li>
+        <li><button type="button" class="pk" data-k="D8"><span class="code">D8</span>Bị chấm dứt hợp đồng học nghề (Kündigung)</button></li>
+        <li><button type="button" class="pk" data-k="D9"><span class="code">D9</span>Trượt kỳ thi nghề giữa khoá hoặc cuối khoá</button></li>
+        <li><button type="button" class="pk" data-k="D10"><span class="code">D10</span>Gặp khó khăn đặc thù: sức khoẻ, gia đình, mâu thuẫn nơi học</button></li>
+      </ul>
+      <p class="note">Khách tại Đức thường cần xử lý gấp do giấy phép cư trú có thời hạn. Xác nhận ngày hết hạn ngay trong cuộc gọi đầu và chuyển cho đội HA tại Đức.</p>
+    </div>
+    <div class="card layer l2">
+      <h4>Người quyết định, người giới thiệu</h4>
+      <ul>
+        <li><button type="button" class="pk" data-k="Q1"><span class="code">Q1</span>Phụ huynh tìm hiểu trước, con chưa tham gia</button></li>
+        <li><button type="button" class="pk" data-k="Q2"><span class="code">Q2</span>Phụ huynh đến cùng con</button></li>
+        <li><button type="button" class="pk" data-k="Q3"><span class="code">Q3</span>Vợ hoặc chồng của người đi</button></li>
+        <li><button type="button" class="pk" data-k="Q4"><span class="code">Q4</span>Người thân tại Đức hỏi cho người nhà</button></li>
+        <li><button type="button" class="pk" data-k="Q5"><span class="code">Q5</span>Học viên cũ, phụ huynh cũ, giáo viên giới thiệu</button></li>
+      </ul>
+    </div>
+    <div class="card layer l3">
+      <h4>Đối tác</h4>
+      <ul>
+        <li><button type="button" class="pk" data-k="O1"><span class="code">O1</span>Trung tâm đang hợp tác với HA</button></li>
+        <li><button type="button" class="pk" data-k="O2"><span class="code">O2</span>Trung tâm, trường chưa hợp tác</button></li>
+      </ul>
+    </div>
+  </div>
+  <div id="plan" class="card plan" hidden aria-live="polite"></div>
+</section>
+
+
+<section id="b3">
+  <div class="step-h"><span class="n">BƯỚC 3</span><h2>Khai thác nhu cầu và nhận diện tính cách</h2></div>
+  <p class="muted">Trong buổi tư vấn đầu, tư vấn viên làm song song hai việc: hỏi để hiểu nhu cầu, và quan sát để nhận diện tính cách. Kết quả của cả hai quyết định cách tư vấn ở các bước sau.</p>
+  <h3 id="b3-1">3.1 Khai thác nhu cầu theo SPIN</h3>
+  <p>Đặt câu hỏi theo 4 tầng để khách tự nhận ra nhu cầu của mình. Hỏi ngắn ở tầng 1, đầu tư nhiều nhất cho tầng 3 và 4.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 210" role="img" aria-label="4 tầng câu hỏi SPIN">
+      <g><rect x="24" y="130" width="170" height="56" rx="6" class="s-step"/><text x="38" y="152" class="t-n">1 · TÌNH HÌNH</text><text x="38" y="172" class="t-2">Hiện tại khách đang ở đâu</text></g>
+      <g><rect x="204" y="98" width="170" height="88" rx="6" class="s-step"/><text x="218" y="120" class="t-n">2 · VẤN ĐỀ</text><text x="218" y="140" class="t-2">Khách đang vướng ở đâu</text></g>
+      <g><rect x="384" y="66" width="170" height="120" rx="6" class="s-step"/><text x="398" y="88" class="t-n">3 · HỆ QUẢ</text><text x="398" y="108" class="t-2">Chần chừ thì mất gì</text></g>
+      <g><rect x="564" y="34" width="172" height="152" rx="6" class="s-acc"/><text x="578" y="56" class="t-n">4 · LỢI ÍCH</text><text x="578" y="76" class="t-2">Khách tự nói ra giá trị</text></g>
+      <text x="24" y="30" class="t-1">Càng lên tầng cao, khách càng tự thấy cần hành động</text>
+    </svg>
+  </figure>
+  <div class="pair">
+    <div><b>1. Tình hình</b></div><div>"Em đang học tiếng Đức đến trình độ nào?" · Khách tại Đức: "Giấy phép cư trú của em còn hạn đến khi nào?"</div>
+    <div><b>2. Vấn đề</b></div><div>"Gia đình mình băn khoăn nhất điều gì khi cho con đi?"</div>
+    <div><b>3. Hệ quả</b></div><div>"Nếu không kịp kỳ tuyển này, em sẽ phải chờ thêm bao lâu?"</div>
+    <div><b>4. Lợi ích</b></div><div>"Nếu có đơn đúng ngành và lịch trình rõ ràng, gia đình mình có yên tâm hơn không?"</div>
+  </div>
+  <p class="note">Với phụ huynh, tập trung vào an toàn và chi phí. Với học viên, tập trung vào nghề nghiệp và thu nhập. Với người đã có gia đình, tập trung vào thu nhập và kế hoạch bảo lãnh. Kết thúc mỗi buổi bằng một lịch hẹn cụ thể.</p>
+</section>
+
+
+<section id="ky-nang" style="padding-top:8px">
+  <h3>3.2 Nhận diện tính cách khách hàng</h3>
+  <p>HA áp dụng mô hình DISC, chia khách hàng thành 4 nhóm tính cách. Chỉ cần trả lời 2 câu hỏi khi quan sát khách: <b>khách quyết định nhanh hay chậm</b>, và <b>khách quan tâm đến công việc, con số hay đến con người, cảm xúc</b>.</p>
+
+  <div class="disc">
+    <div class="ax-y">Quan tâm công việc, con số ← → Quan tâm con người, cảm xúc</div>
+    <div class="q qc"><b>C · Kỹ tính</b><span class="sig">Chậm và quan tâm con số</span>Cần thông tin chính xác, văn bản, căn cứ rõ ràng.</div>
+    <div class="q qd"><b>D · Quyết đoán</b><span class="sig">Nhanh và quan tâm kết quả</span>Cần kết quả, tốc độ, chi phí rõ ràng.</div>
+    <div class="q qs"><b>S · Thận trọng</b><span class="sig">Chậm và quan tâm con người</span>Cần an toàn, sự đồng hành, ý kiến gia đình.</div>
+    <div class="q qi"><b>I · Cởi mở</b><span class="sig">Nhanh và quan tâm con người</span>Cần trải nghiệm, câu chuyện, cộng đồng.</div>
+    <div class="ax-x"><span>← Cân nhắc, quyết định chậm</span><span>Quyết định nhanh →</span></div>
+  </div>
+
+  <h3 id="nhan-dien-nhanh">Nhận diện nhanh</h3>
+  <p>Đánh dấu những gì đã quan sát được qua tin nhắn, cuộc gọi hoặc buổi gặp. Mỗi câu chọn một biểu hiện gần nhất; câu nào chưa quan sát được thì bỏ qua. Càng nhiều câu được trả lời, kết quả càng chính xác.</p>
+  <div class="qz">
+    <div id="qzList" class="qz-list"></div>
+    <aside class="card qz-res" aria-live="polite">
+      <div class="qz-count"><span id="qzN">0</span>/8 dấu hiệu</div>
+      <div class="qz-bars" id="qzBars"></div>
+      <div id="qzOut" class="qz-out muted">Chọn ít nhất 4 dấu hiệu để có kết quả đáng tin cậy.</div>
+      <div class="qz-act"><button type="button" id="qzReset">Làm lại</button></div>
+    </aside>
+  </div>
+
+  <h3>Dấu hiệu và cách tư vấn theo từng nhóm</h3>
+  <div class="dg">
+    <div class="card gd" id="g-D"><h4>D · Quyết đoán</h4>
+      <dl>
+        <dt>Dấu hiệu qua tin nhắn</dt><dd>Nhắn ngắn, ít chào hỏi, hỏi thẳng vào giá và thời gian. Muốn được trả lời ngay.</dd>
+        <dt>Dấu hiệu khi gọi, gặp</dt><dd>Nói nhanh, hay ngắt lời, muốn dẫn dắt cuộc trao đổi, sốt ruột khi nghe giải thích dài.</dd>
+        <dt>Câu nói thường gặp</dt><dd><ul class="qt"><li>"Nói ngắn gọn thôi em."</li><li>"Tóm lại hết bao nhiêu tiền?"</li><li>"Bao lâu thì bay được?"</li><li>"Bên em làm được không, có hay không?"</li></ul></dd>
+        <dt>Cách tư vấn</dt><dd>Nói kết quả trước, chi tiết sau. Đưa 2 phương án để khách chọn. Trả lời tự tin, đúng trọng tâm, tôn trọng thời gian của khách.</dd>
+        <dt>Tài liệu nên gửi</dt><dd>Bản tóm tắt 1 trang: hướng đi, chi phí, các mốc thời gian.</dd>
+        <dt>Cách chốt phù hợp</dt><dd>Chốt lựa chọn, chốt giả định.</dd>
+        <dt>Cần tránh</dt><dd>Nói vòng vo, kể chuyện dài, do dự khi trả lời.</dd>
+      </dl></div>
+    <div class="card gi" id="g-I"><h4>I · Cởi mở</h4>
+      <dl>
+        <dt>Dấu hiệu qua tin nhắn</dt><dd>Nhắn dài, dùng nhiều biểu tượng cảm xúc, gửi tin nhắn thoại, hay hỏi chuyện ngoài lề.</dd>
+        <dt>Dấu hiệu khi gọi, gặp</dt><dd>Nói nhiều, vui vẻ, kể chuyện bản thân, dễ hào hứng nhưng cũng nhanh quên.</dd>
+        <dt>Câu nói thường gặp</dt><dd><ul class="qt"><li>"Có bạn nào đi rồi không em?"</li><li>"Bên Đức sống có vui không?"</li><li>"Bạn em cũng đang tính đi."</li><li>"Nghe hay quá!"</li></ul></dd>
+        <dt>Cách tư vấn</dt><dd>Kể câu chuyện học viên đã sang Đức, chia sẻ hình ảnh, video. Mời vào cộng đồng học viên, xem livestream. Giữ không khí thân thiện.</dd>
+        <dt>Tài liệu nên gửi</dt><dd>Video, hình ảnh học viên, đường dẫn nhóm cộng đồng.</dd>
+        <dt>Cách chốt phù hợp</dt><dd>Chốt ngay khi khách đang hào hứng, kèm ngày cụ thể. Liên hệ lại sớm vì khách dễ quên.</dd>
+        <dt>Cần tránh</dt><dd>Gửi bảng số liệu dày đặc, để quá lâu mới liên hệ lại.</dd>
+      </dl></div>
+    <div class="card gs" id="g-S"><h4>S · Thận trọng</h4>
+      <dl>
+        <dt>Dấu hiệu qua tin nhắn</dt><dd>Lời lẽ lịch sự, trả lời chậm, thường nhắc đến gia đình, hỏi nhiều về an toàn.</dd>
+        <dt>Dấu hiệu khi gọi, gặp</dt><dd>Nói nhỏ nhẹ, chủ yếu lắng nghe, ít hỏi, gật đầu nhưng chưa quyết. Thường đi cùng người thân.</dd>
+        <dt>Câu nói thường gặp</dt><dd><ul class="qt"><li>"Để em về bàn với gia đình."</li><li>"Bên đó có ai hỗ trợ không?"</li><li>"Con đi một mình có sao không?"</li><li>"Có an toàn không em?"</li></ul></dd>
+        <dt>Cách tư vấn</dt><dd>Kiên nhẫn, không thúc ép. Nói rõ ai đồng hành cùng học viên tại Đức. Mời người thân cùng tham gia, kết nối với phụ huynh có con đã sang Đức.</dd>
+        <dt>Tài liệu nên gửi</dt><dd>Câu chuyện phụ huynh, thông tin hỗ trợ của đội HA tại Đức.</dd>
+        <dt>Cách chốt phù hợp</dt><dd>Chốt tóm tắt, chốt từng bước nhỏ.</dd>
+        <dt>Cần tránh</dt><dd>Thúc ép, đưa hạn chót gấp, thay đổi thông tin đột ngột.</dd>
+      </dl></div>
+    <div class="card gc" id="g-C"><h4>C · Kỹ tính</h4>
+      <dl>
+        <dt>Dấu hiệu qua tin nhắn</dt><dd>Câu hỏi dài, nhiều ý, có khi đánh số. Xin tài liệu, gửi lại câu hỏi để xác nhận.</dd>
+        <dt>Dấu hiệu khi gọi, gặp</dt><dd>Ghi chép, hỏi căn cứ, so sánh nhiều đơn vị, đọc kỹ từng điều khoản hợp đồng.</dd>
+        <dt>Câu nói thường gặp</dt><dd><ul class="qt"><li>"Cho chị xin hợp đồng mẫu."</li><li>"Chi phí gồm những khoản nào, có phát sinh không?"</li><li>"Căn cứ vào đâu vậy em?"</li><li>"Tỷ lệ đỗ phỏng vấn là bao nhiêu?"</li></ul></dd>
+        <dt>Cách tư vấn</dt><dd>Trả lời bằng số liệu và văn bản. Câu nào chưa chắc thì hẹn trả lời sau, không đoán. Cho khách thời gian đọc tài liệu.</dd>
+        <dt>Tài liệu nên gửi</dt><dd>Hợp đồng mẫu, biểu phí chi tiết, quy trình 8 giai đoạn, giấy tờ pháp lý của HA.</dd>
+        <dt>Cách chốt phù hợp</dt><dd>Chốt tóm tắt, kèm bảng so sánh các phương án.</dd>
+        <dt>Cần tránh</dt><dd>Hứa bằng lời, trả lời chung chung, đưa số liệu sai.</dd>
+      </dl></div>
+  </div>
+
+  <h3>Lưu ý khi nhận diện</h3>
+  <ul>
+    <li>Mỗi người có cả 4 nét tính cách, chỉ cần xác định nhóm nổi trội nhất.</li>
+    <li>Nhận định ban đầu <span class="why" tabindex="0" data-why="Qua 1 đến 2 lần trao đổi đã đủ thấy cách khách nhắn tin, cách đặt câu hỏi và tốc độ quyết định. Gặp trực tiếp sẽ giúp xác nhận hoặc điều chỉnh nhận định ban đầu.">qua 1 đến 2 lần trao đổi</span>, sau đó điều chỉnh khi gặp trực tiếp.</li>
+    <li>Học viên và phụ huynh thường thuộc nhóm khác nhau: tư vấn từng người theo nhóm của người đó.</li>
+    <li>Ghi nhóm tính cách vào hệ thống CRM để người tư vấn sau nắm được.</li>
+    <li>Không gọi tên nhóm tính cách trước mặt khách.</li>
+  </ul>
+</section>
+
+<section id="b4">
+  <div class="step-h"><span class="n">BƯỚC 4</span><h2>Thu thập thông tin và hồ sơ</h2></div>
+  <p class="muted">Sau khi hiểu nhu cầu, tư vấn viên cần thông tin và giấy tờ của khách để đánh giá đúng và tìm đơn phù hợp. Đây là bước khách dễ e ngại nhất, vì vậy cần xin khéo léo: nói rõ lý do, xin từng phần, và luôn cho khách thấy lợi ích khi gửi hồ sơ.</p>
+
+  <h3 id="b4-1">4.1 Thông tin cần có</h3>
+  <div class="grid g3 info">
+    <div class="card"><span class="when">Lấy ngay ở <a class="xref" href="#b1">bước 1</a> và <a class="xref" href="#b2">2</a></span><b>Thông tin liên hệ</b><ul>
+      <li>Họ tên, năm sinh</li><li>Số điện thoại, Zalo</li><li>Đang ở Việt Nam hay ở Đức, tỉnh hoặc thành phố</li><li>Người quyết định và cách liên hệ</li></ul></div>
+    <div class="card"><span class="when">Hỏi trong buổi tư vấn</span><b>Thông tin để đánh giá</b><ul>
+      <li>Học vấn, năm tốt nghiệp</li><li>Trình độ tiếng Đức, ngày cấp chứng chỉ hoặc ngày thi dự kiến</li><li>Ngành mong muốn, khu vực, thời điểm có thể đi</li><li>Kinh nghiệm làm việc</li><li>Khả năng tài chính</li><li>Khách tại Đức: diện cư trú, ngày hết hạn visa hoặc giấy phép cư trú</li></ul></div>
+    <div class="card"><span class="when">Trước khi giới thiệu đơn</span><b>Hồ sơ giấy tờ</b><ul>
+      <li>CV</li><li>Chứng chỉ tiếng Đức và bảng điểm</li><li>Bằng tốt nghiệp, học bạ</li><li>Hộ chiếu (nếu đã có)</li><li>Bằng nghề, xác nhận kinh nghiệm (hướng <a class="xref" href="#dir-18">§18</a>)</li></ul></div>
+  </div>
+
+  <h3 id="b4-2">4.2 Cách xin thông tin khéo léo</h3>
+  <div class="tact">
+    <div><b>Nói rõ lý do trước khi xin</b><span>Khách sẵn lòng gửi khi hiểu hồ sơ dùng để làm gì.</span><q>Để anh/chị tìm đúng đơn hợp với em, em gửi giúp anh/chị ảnh chứng chỉ và CV nhé.</q></div>
+    <div><b>Cho khách thấy lợi ích</b><span>Gửi hồ sơ là để nhận lại một kết quả cụ thể.</span><q>HA kiểm tra hồ sơ miễn phí, có kết quả anh/chị báo em ngay.</q></div>
+    <div><b>Xin từng phần, không hỏi dồn</b><span>Thông tin cơ bản trước, giấy tờ sau khi khách đã tin tưởng.</span><q>Hôm nay em cho anh/chị biết trình độ tiếng trước, giấy tờ mình gửi sau cũng được.</q></div>
+    <div><b>Lồng câu hỏi vào câu chuyện</b><span>Hỏi tự nhiên như trò chuyện, không như điền phiếu.</span><q>Em tốt nghiệp cấp 3 được mấy năm rồi?</q></div>
+    <div><b>Tạo kênh gửi thuận tiện</b><span>Gửi sẵn đường dẫn form hoặc nhận qua Zalo, hướng dẫn chụp ảnh rõ nét.</span><q>Em chụp ảnh chứng chỉ gửi qua Zalo này là được, nhớ chụp đủ 4 góc nhé.</q></div>
+    <div><b>Cam kết bảo mật</b><span>Phụ huynh đặc biệt quan tâm đến việc giấy tờ được dùng vào đâu.</span><q>Hồ sơ của em chỉ dùng để tư vấn và chỉ gửi doanh nghiệp khi em đồng ý.</q></div>
+    <div><b>Khách chưa muốn gửi</b><span>Không ép. Ghi nhận thông tin đã có, hẹn thời điểm gửi bổ sung.</span><q>Không sao em, sau buổi gặp nếu thấy phù hợp thì em gửi anh/chị sau nhé.</q></div>
+  </div>
+
+  <h3 id="b4-3">4.3 Kiểm tra trước khi sang <a class="xref" href="#b5">bước 5</a></h3>
+  <ul class="check">
+    <li>Đủ thông tin để chấm 5 tiêu chí ở <a class="xref" href="#b5">bước 5</a>.</li>
+    <li>Đã có ảnh chứng chỉ (nếu khách có) để xác minh.</li>
+    <li>Biết rõ ai là người quyết định.</li>
+    <li>Thông tin và giấy tờ đã cập nhật vào hệ thống CRM.</li>
+    <li>Giấy tờ còn thiếu đã có ngày hẹn gửi bổ sung.</li>
+  </ul>
+</section>
+
+<section id="b5">
+  <div class="step-h"><span class="n">BƯỚC 5</span><h2>Đánh giá mức độ tiềm năng</h2></div>
+  <p class="muted">Chấm <span class="why" tabindex="0" data-why="Dựa trên khung BANT (Nhu cầu, Tài chính, Người quyết định, Thời gian) của IBM, bổ sung tiêu chí tiếng Đức và hồ sơ đặc thù của HA. Thang 0 đến 3 đủ đơn giản để chấm nhanh ngay sau cuộc gọi.">5 tiêu chí, mỗi tiêu chí 0 đến 3 điểm</span>, để xếp khách hàng vào loại A, B hoặc C. Chọn thêm chân dung và nguồn khách để nhận gợi ý hành động.</p>
+  <div class="grid g3">
+    <div class="band hot" tabindex="0" data-tip="Loại A: khả năng chốt cao. Nhu cầu rõ, đủ hoặc gần đủ điều kiện, người quyết định đã tham gia. Ưu tiên xử lý trong ngày.&#10;&#10;Ngưỡng 11 đến 15 điểm: trung bình trên 2 điểm mỗi tiêu chí, gần như đã đủ mọi điều kiện."><b class="hot">Loại A · 11 đến 15 điểm</b><p>Liên hệ lại trong ngày, gửi hợp đồng và đặt lịch ký.</p></div>
+    <div class="band warm" tabindex="0" data-tip="Loại B: có nhu cầu nhưng còn thiếu thông tin, điều kiện hoặc chưa gặp người quyết định. Cần thêm 1 đến 2 buổi tư vấn trước khi chốt.&#10;&#10;Ngưỡng 6 đến 10 điểm: trung bình 1 đến 2 điểm mỗi tiêu chí, có nền tảng nhưng còn tiêu chí chưa đạt."><b class="warm">Loại B · 6 đến 10 điểm</b><p>Đặt lịch tư vấn có người quyết định, xử lý tiêu chí điểm thấp nhất.</p></div>
+    <div class="band cold" tabindex="0" data-tip="Loại C: mới tìm hiểu, khả năng chốt trong ngắn hạn thấp. Không thúc ép, chăm sóc định kỳ cho đến khi đủ điều kiện.&#10;&#10;Ngưỡng 0 đến 5 điểm: trung bình dưới 1 điểm mỗi tiêu chí, phần lớn điều kiện chưa có."><b class="cold">Loại C · 0 đến 5 điểm</b><p>Không thúc ép. Đưa vào danh sách chăm sóc định kỳ.</p></div>
+  </div>
+  <div class="calc">
+    <div class="card">
+      <div class="field"><label for="seg">Loại khách hàng</label><span class="hint">Người đang liên hệ với HA thuộc nhóm nào.</span>
+        <select id="seg">
+          <option value="vn">Người đi đang ở Việt Nam</option>
+          <option value="de">Người đi đang ở Đức</option>
+          <option value="q">Phụ huynh, người thân, người giới thiệu</option>
+          <option value="doitac">Trung tâm đối tác</option>
+        </select></div>
+      <div class="field" id="contactBox"><label for="contact">Người đang trao đổi</label><span class="hint">Tư vấn viên đang nói chuyện trực tiếp với ai.</span>
+        <select id="contact">
+          <option value="Q1">Q1 · Phụ huynh tìm hiểu trước, con chưa tham gia</option>
+          <option value="Q2">Q2 · Phụ huynh đến cùng con</option>
+          <option value="Q3">Q3 · Vợ hoặc chồng của người đi</option>
+          <option value="Q4">Q4 · Người thân tại Đức</option>
+          <option value="Q5">Q5 · Người giới thiệu</option>
+        </select></div>
+      <div class="field"><label for="persona" id="personaLbl">Chân dung khách hàng</label><span class="hint">Chọn theo danh sách ở <a class="xref" href="#b2">bước 2</a>.</span>
+        <select id="persona"></select></div>
+      <div class="field"><label for="src">Nguồn khách</label><span class="hint">Kênh khách liên hệ đến HA (<a class="xref" href="#b1">bước 1</a>).</span>
+        <select id="src"></select></div>
+      <div class="tblock" id="tBlock"><b>Mốc thời gian cần lưu ý</b><span class="hint">Không tính điểm, nhưng quyết định mức độ gấp khi xử lý.</span>
+      <div class="field" id="certRow"><label for="cert">Chứng chỉ tiếng Đức còn hiệu lực</label><span class="hint">Tính từ hôm nay đến hạn mà đơn hoặc cơ quan xét hồ sơ còn chấp nhận chứng chỉ.</span>
+        <select id="cert">
+          <option value="">Chưa có chứng chỉ</option>
+          <option value="long">Còn trên 12 tháng</option>
+          <option value="mid">Còn 6 đến 12 tháng</option>
+          <option value="short">Còn dưới 6 tháng</option>
+          <option value="exp">Đã hết hiệu lực</option>
+        </select></div>
+      <div class="field" id="visaRow"><label for="visa">Visa, giấy phép cư trú còn hiệu lực</label><span class="hint">Tính từ hôm nay đến ngày hết hạn ghi trên visa hoặc giấy phép cư trú.</span>
+        <select id="visa">
+          <option value="">Chưa xác nhận</option>
+          <option value="long">Còn trên 6 tháng</option>
+          <option value="mid">Còn 3 đến 6 tháng</option>
+          <option value="short">Còn 1 đến 3 tháng</option>
+          <option value="urgent">Còn dưới 1 tháng</option>
+        </select></div>
+      </div>
+      <div id="criteria"></div>
+      <div class="field"><label for="disc">Nhóm tính cách</label><span class="hint">Kết quả nhận diện ở <a class="xref" href="#ky-nang">bước 3.2</a>.</span>
+        <select id="disc">
+          <option value="">Chưa xác định</option>
+          <option value="D">D · Quyết đoán</option>
+          <option value="I">I · Cởi mở</option>
+          <option value="S">S · Thận trọng</option>
+          <option value="C">C · Kỹ tính</option>
+        </select></div>
+    </div>
+    <div class="card result" aria-live="polite">
+      <div class="score"><span id="sc">0</span> <small>/ <span id="mx">15</span> điểm</small></div>
+      <div class="bar"><i id="br"></i></div>
+      <div class="verdict" id="vd">Loại C</div>
+      <b style="font-size:14px">Hành động đề xuất</b>
+      <ul id="todo"></ul>
+    </div>
+  </div>
+  <p class="note">Ngưỡng điểm là mức khởi điểm, sẽ được điều chỉnh <span class="why" tabindex="0" data-why="Cần đủ số khách đã chốt và chưa chốt để so sánh với điểm đã chấm. Sau 2 đến 3 tháng, tỷ lệ chốt thực tế của từng loại sẽ cho biết ngưỡng điểm đã hợp lý chưa.">sau 2 đến 3 tháng</span> theo tỷ lệ chốt thực tế.</p>
+</section>
+
+
+<section id="b6">
+  <div class="step-h"><span class="n">BƯỚC 6</span><h2>Tư vấn hướng đi phù hợp</h2></div>
+  <p class="muted">Dựa trên chân dung, nhu cầu và mức tiềm năng đã xác định, tư vấn cho khách đúng một hướng đi. HA không loại hồ sơ nào, chỉ chọn hướng phù hợp.</p>
+
+  <h3 id="uu-tien">Thứ tự ưu tiên khi tư vấn</h3>
+  <div class="prio">
+    <div><b>Ưu tiên 1 · Đã đỗ B1, B2</b>Quyết định trong <span class="why" tabindex="0" data-why="Số liệu từ kế hoạch tiếp cận B2C của HA: học viên đã có chứng chỉ chỉ còn thiếu đơn nên quyết định nhanh. Đây là nhóm cần ưu tiên nguồn lực nhất.">1 đến 3 tuần</span>. Cần đơn thật, lương rõ ràng.</div>
+    <div><b>Ưu tiên 2 · Sắp thi trong quý</b>Quyết định sau khi có điểm. Muốn giữ suất đơn trước.</div>
+    <div><b>Ưu tiên 3 · Phụ huynh</b>Người chi trả. Cần biết rõ doanh nghiệp, nơi ở, chi phí.</div>
+  </div>
+  <div class="msg"><span>Thông điệp chính</span><b>"Đã có B1/B2? Có ngay đơn Ausbildung thật, phỏng vấn doanh nghiệp Đức <span class="why" tabindex="0" data-why="Thông điệp chính trong kế hoạch tiếp cận B2C của HA. Chỉ dùng khi bảng đơn tuần có lịch phỏng vấn thực tế trong khoảng thời gian này.">trong 30 ngày</span>."</b></div>
+
+  <figure class="fig" style="background:#FFFFFF">
+    <svg viewBox="0 0 780 420" role="img" aria-label="Tháp câu hỏi loại trừ để chọn hướng đi"><defs><marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B8A77A"/></marker><marker id="arT2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D4AF37"/></marker></defs><g font-family="Be Vietnam Pro, sans-serif"><g><rect x="250" y="14" width="260" height="46" rx="8" fill="#1F2328" stroke="#1F2328"/><text x="380" y="33" text-anchor="middle" font-size="13.5" font-weight="700" fill="#D4AF37">Hồ sơ mới</text><text x="380" y="49" text-anchor="middle" font-size="11.5" fill="#FFFFFF">gọi xác nhận, phân loại</text></g><g><rect x="265" y="90" width="230" height="40" rx="8" fill="#FBF6E6" stroke="#D4AF37" stroke-dasharray="4 3"/><text x="380" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">Trong độ tuổi học nghề?</text></g><path d="M380 60V88" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M380 130V146H218V146" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M380 146H596" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M218 146V164" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M596 146V164" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><text x="300" y="141" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A6A0A">Có</text><text x="486" y="141" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A6A0A">Không</text><g><rect x="113" y="166" width="210" height="40" rx="8" fill="#FBF6E6" stroke="#D4AF37" stroke-dasharray="4 3"/><text x="218" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">Trình độ tiếng Đức?</text></g><g><rect x="471" y="166" width="250" height="40" rx="8" fill="#FBF6E6" stroke="#D4AF37" stroke-dasharray="4 3"/><text x="596" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2328">Có bằng nghề, đại học, kinh nghiệm?</text></g><path d="M218 206V222H110V222" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M110 222H380" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M110 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M272 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M380 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M596 206V222H488" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M596 222H704" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M488 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M596 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M704 222V240" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><g><rect x="7" y="242" width="206" height="46" rx="8" fill="#FBF6E6" stroke="#D4AF37" stroke-dasharray="4 3"/><text x="110" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">Có B1, B2 đủ 4 kỹ năng:</text><text x="110" y="277" text-anchor="middle" font-size="12" fill="#1F2328">khớp bảng đơn tuần?</text></g><g><rect x="221" y="242" width="102" height="46" rx="8" fill="#FFFFFF" stroke="#7A808A"/><text x="272" y="261" text-anchor="middle" font-size="12" fill="#1F2328">Tiếng yếu,</text><text x="272" y="277" text-anchor="middle" font-size="12" fill="#1F2328">thiếu kỹ năng</text></g><g><rect x="329" y="242" width="102" height="46" rx="8" fill="#FFFFFF" stroke="#7A808A"/><text x="380" y="261" text-anchor="middle" font-size="12" fill="#1F2328">Chưa có</text><text x="380" y="277" text-anchor="middle" font-size="12" fill="#1F2328">tiếng Đức</text></g><g><rect x="437" y="242" width="102" height="46" rx="8" fill="#FFFFFF" stroke="#7A808A"/><text x="488" y="261" text-anchor="middle" font-size="12" fill="#1F2328">Bằng nghề,</text><text x="488" y="277" text-anchor="middle" font-size="12" fill="#1F2328">kinh nghiệm</text></g><g><rect x="545" y="242" width="102" height="46" rx="8" fill="#FFFFFF" stroke="#7A808A"/><text x="596" y="269" text-anchor="middle" font-size="12" fill="#1F2328">Bằng đại học</text></g><g><rect x="653" y="242" width="102" height="46" rx="8" fill="#FFFFFF" stroke="#7A808A"/><text x="704" y="261" text-anchor="middle" font-size="12" fill="#1F2328">Chưa có bằng,</text><text x="704" y="277" text-anchor="middle" font-size="12" fill="#1F2328">kinh nghiệm</text></g><path d="M110 288V302H56V302" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M110 302H164" fill="none" stroke="#B8A77A" stroke-width="1.5"/><path d="M56 302V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M164 302V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><text x="34" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A6A0A">Khớp</text><text x="194" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A6A0A">Chưa khớp</text><path d="M272 288V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M380 288V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M488 288V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M596 288V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><path d="M704 288V318" fill="none" stroke="#B8A77A" stroke-width="1.5" marker-end="url(#arT)"/><g><rect x="5" y="320" width="102" height="54" rx="8" fill="#D4AF37" stroke="#D4AF37"/><text x="56" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">Ausbildung</text><text x="56" y="359" text-anchor="middle" font-size="11" fill="#1F2328">đi nghề</text></g><g><rect x="113" y="320" width="102" height="54" rx="8" fill="#E7D08A" stroke="#E7D08A"/><text x="164" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">§17</text><text x="164" y="359" text-anchor="middle" font-size="11" fill="#1F2328">sang Đức tìm nghề</text></g><g><rect x="221" y="320" width="102" height="54" rx="8" fill="#E7D08A" stroke="#E7D08A"/><text x="272" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">Buhman</text><text x="272" y="359" text-anchor="middle" font-size="11" fill="#1F2328">lộ trình riêng</text></g><g><rect x="329" y="320" width="102" height="54" rx="8" fill="#F3EACB" stroke="#D4AF37"/><text x="380" y="343" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2328">A1–A2 cấp tốc</text><text x="380" y="359" text-anchor="middle" font-size="11" fill="#1F2328">trung tâm cộng tác</text></g><g><rect x="437" y="320" width="102" height="54" rx="8" fill="#E7D08A" stroke="#E7D08A"/><text x="488" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">§18</text><text x="488" y="359" text-anchor="middle" font-size="11" fill="#1F2328">lao động tay nghề</text></g><g><rect x="545" y="320" width="102" height="54" rx="8" fill="#E7D08A" stroke="#E7D08A"/><text x="596" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">§18</text><text x="596" y="359" text-anchor="middle" font-size="11" fill="#1F2328">có bằng đại học</text></g><g><rect x="653" y="320" width="102" height="54" rx="8" fill="#EFEDE6" stroke="#B9B5AA"/><text x="704" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2328">Hồ sơ tổng</text><text x="704" y="359" text-anchor="middle" font-size="11" fill="#1F2328">chuyển đối tác</text></g><path d="M380 374V392H770V37H512" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arT2)"/><text x="390" y="410" font-size="11.5" fill="#6B7079">thi xong, quay lại phân loại</text></g></svg>
+    <figcaption>Đi từ trên xuống: mỗi câu hỏi loại bớt các hướng không phù hợp, đến cuối chỉ còn một hướng để tư vấn. Ngưỡng tuổi học nghề do HA quy định. Hướng §18 cho người có bằng đại học: bộ phận tuyển dụng xác nhận điều kiện công nhận bằng theo từng đơn. Khách đang ở Đức đi theo hai hướng riêng, xem bên dưới.</figcaption>
+  </figure>
+
+  <h3 id="doi-tuong">Đối tượng mục tiêu theo từng hướng đi</h3>
+  <div class="dir">
+    <div id="dir-ausbildung" class="card"><h4>Ausbildung <span class="tag">· đi nghề</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Đã có B1, B2; độ tuổi, ngành, địa điểm khớp với đơn đang mở.</dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="V3">V3</a>, <a class="xref" href="#b2" data-open="V4">V4</a>, <a class="xref" href="#b2" data-open="V4b">V4b</a>; <a class="xref" href="#b2" data-open="V9">V9</a> sau khi rà soát hồ sơ</dd>
+      <dt>Việc tiếp theo</dt><dd>Xác minh chứng chỉ, khai thác nhu cầu, kiểm tra điều kiện, đối chiếu bảng đơn tuần rồi mới giới thiệu đơn. Sau đó hoàn thiện CV, luyện phỏng vấn và đi phỏng vấn doanh nghiệp.</dd></dl></div>
+    <div id="dir-17" class="card"><h4>§17 <span class="tag">· sang Đức tìm chỗ học nghề</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Có tiếng Đức nhưng ngành hoặc yêu cầu chưa khớp đơn nào đang mở.</dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="V4">V4</a> chưa có đơn phù hợp, <a class="xref" href="#b2" data-open="V3">V3</a> sau khi đạt chứng chỉ</dd>
+      <dt>Việc tiếp theo</dt><dd>Tư vấn điều kiện §17, lập hồ sơ; vẫn tìm đơn song song.</dd></dl></div>
+    <div id="dir-buhman" class="card"><h4>Buhman <span class="tag">· lộ trình riêng</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd><ul style="margin:2px 0 0;padding-left:18px">
+        <li>Muốn du học đại học nhưng không còn đủ điều kiện: quá số năm sau tốt nghiệp, quá tuổi, học lực chưa đạt.</li>
+        <li>Trượt kỳ thi đầu vào hoặc kỳ thi cuối khoá dự bị.</li>
+        <li>Tiếng còn yếu hoặc thiếu kỹ năng: điểm thi thấp, chưa đạt đủ 4 kỹ năng, giao tiếp yếu, chưa có nghề.</li></ul></dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="V11">V11</a>, <a class="xref" href="#b2" data-open="D7">D7</a>, <a class="xref" href="#b2" data-open="V4a">V4a</a>, <a class="xref" href="#b2" data-open="V4b">V4b</a> khi nghe nói quá yếu, <a class="xref" href="#b2" data-open="V9">V9</a></dd>
+      <dt>Việc tiếp theo</dt><dd>Tìm hiểu lý do không đủ điều kiện, đánh giá hồ sơ, tư vấn lộ trình <a class="xref" href="#dir-buhman">Buhman</a> và chuyển hồ sơ cho bộ phận phụ trách.</dd></dl></div>
+    <div id="dir-18" class="card"><h4>§18 <span class="tag">· lao động có tay nghề</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd><ul style="margin:2px 0 0;padding-left:18px"><li>Quá ngưỡng tuổi học nghề theo quy định của HA.</li><li>Có bằng nghề hoặc kinh nghiệm thực tế đúng ngành tuyển.</li><li>Có bằng đại học phù hợp với vị trí tuyển.</li></ul></dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="V6">V6</a> có bằng đúng ngành, <a class="xref" href="#b2" data-open="V7">V7</a>, <a class="xref" href="#b2" data-open="V8">V8</a>, <a class="xref" href="#b2" data-open="V10">V10</a></dd>
+      <dt>Việc tiếp theo</dt><dd>Kiểm tra bằng nghề, bằng đại học, kinh nghiệm; chuyển sang mảng tuyển dụng §18 để xác nhận điều kiện theo từng đơn.</dd></dl></div>
+    <div id="dir-a1a2" class="card"><h4>A1–A2 cấp tốc <span class="tag">· trung tâm cộng tác</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Chưa học tiếng Đức hoặc dưới A1.</dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="V1">V1</a> khi sẵn sàng, <a class="xref" href="#b2" data-open="V2">V2</a>, <a class="xref" href="#b2" data-open="V5">V5</a>, <a class="xref" href="#b2" data-open="V6">V6</a></dd>
+      <dt>Việc tiếp theo</dt><dd>Giới thiệu khoá học, theo dõi tiến độ, phân loại lại sau kỳ thi.</dd></dl></div>
+    <div id="dir-tong" class="card x"><h4>Hồ sơ tổng <span class="tag">· chưa khớp hướng nào</span></h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Chưa có đơn phù hợp và chưa chuyển được sang hướng khác.</dd>
+      <dt>Việc tiếp theo</dt><dd>Lấy hồ sơ tổng, chuyển cho đối tác hoặc đội HA tại Đức tìm doanh nghiệp phù hợp.</dd></dl></div>
+    <div id="dir-chuyendien" class="card de"><h4>Chuyển diện tại Đức</h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Đang ở Đức theo diện học tiếng, dự bị, đại học, Au pair, tình nguyện viên hoặc §17, muốn chuyển sang học nghề.</dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="D1">D1</a>, <a class="xref" href="#b2" data-open="D2">D2</a>, <a class="xref" href="#b2" data-open="D3">D3</a>, <a class="xref" href="#b2" data-open="D6">D6</a></dd>
+      <dt>Việc tiếp theo</dt><dd>Đội HA tại Đức rà soát cư trú, chứng chỉ, tìm chỗ học nghề và làm thủ tục chuyển diện.</dd></dl></div>
+    <div id="dir-doinoi" class="card de"><h4>Đổi nơi học, đổi việc tại Đức</h4>
+      <dl><dt>Đối tượng mục tiêu</dt><dd>Đang học nghề hoặc đi làm tại Đức, muốn đổi nơi, đổi việc hoặc bảo lãnh người thân; bị chấm dứt hợp đồng học nghề; trượt kỳ thi nghề.</dd>
+      <dt>Chân dung</dt><dd><a class="xref" href="#b2" data-open="D4">D4</a>, <a class="xref" href="#b2" data-open="D5">D5</a>, <a class="xref" href="#b2" data-open="D8">D8</a>, <a class="xref" href="#b2" data-open="D9">D9</a></dd>
+      <dt>Việc tiếp theo</dt><dd>Rà soát hợp đồng và giấy phép hiện tại trước khi tìm nơi mới. Người thân được bảo lãnh lập hồ sơ khách mới nhóm V. Trường hợp khó khăn đặc thù (<a class="xref" href="#b2" data-open="D10">D10</a>): báo quản lý và đội HA tại Đức để xử lý riêng.</dd></dl></div>
+  </div>
+  <p class="note">Khách chưa sẵn sàng (thường là <a class="xref" href="#b2" data-open="V1">V1</a> và khách loại C): đưa vào danh sách chăm sóc định kỳ, gửi bảng đơn hằng tuần, mời webinar, liên hệ lại <span class="why" tabindex="0" data-why="Đủ thời gian để tình hình của khách thay đổi (học thêm, có kết quả thi, có đơn mới phù hợp), đồng thời không quá dày khiến khách thấy bị làm phiền.">sau 30 ngày</span>.</p>
+</section>
+
+
+<section id="b7">
+  <div class="step-h"><span class="n">BƯỚC 7</span><h2>Xử lý từ chối</h2></div>
+  <p class="muted">Áp dụng mô hình LAER cho mọi lời từ chối. Không phản bác ngay; tìm đúng lý do thật rồi mới trả lời.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 120" role="img" aria-label="Mô hình LAER 4 bước">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker></defs>
+      <g class="s-line"><path d="M184 50H208" marker-end="url(#ar3)"/><path d="M372 50H396" marker-end="url(#ar3)"/><path d="M560 50H584" marker-end="url(#ar3)"/></g>
+      <g><rect x="24" y="22" width="160" height="56" rx="28" class="s-box"/><text x="104" y="45" text-anchor="middle" class="t-1">Lắng nghe</text><text x="104" y="63" text-anchor="middle" class="t-2">để khách nói hết</text></g>
+      <g><rect x="212" y="22" width="160" height="56" rx="28" class="s-box"/><text x="292" y="45" text-anchor="middle" class="t-1">Ghi nhận</text><text x="292" y="63" text-anchor="middle" class="t-2">nhắc lại ý của khách</text></g>
+      <g><rect x="400" y="22" width="160" height="56" rx="28" class="s-box"/><text x="480" y="45" text-anchor="middle" class="t-1">Tìm hiểu</text><text x="480" y="63" text-anchor="middle" class="t-2">hỏi ra lý do thật</text></g>
+      <g><rect x="588" y="22" width="160" height="56" rx="28" class="s-acc"/><text x="668" y="45" text-anchor="middle" class="t-1">Phản hồi</text><text x="668" y="63" text-anchor="middle" class="t-2">trả lời đúng lý do đó</text></g>
+      <text x="24" y="106" class="t-2">Phần lớn lời từ chối đầu tiên chưa phải lý do thật. Bỏ qua bước Tìm hiểu là trả lời sai vấn đề.</text>
+    </svg>
+  </figure>
+  <h3 id="b7-1">Các tình huống từ chối thường gặp</h3>
+  <div class="say"><b>"Chi phí cao quá."</b> Hỏi khách đang so sánh với khoản nào và ngân sách gia đình dự kiến. Sau đó trình bày chi tiết từng khoản trong biểu phí.</div>
+  <div class="say"><b>"Tôi sợ bị lừa."</b> Mời khách đến văn phòng, gửi hợp đồng mẫu, kết nối với phụ huynh có con đã sang Đức. Tuyệt đối không cam kết chắc chắn đỗ visa.</div>
+  <div class="say"><b>"Con còn nhỏ, chưa biết tiếng."</b> Trình bày lộ trình <a class="xref" href="#dir-a1a2">A1–A2 cấp tốc</a>. Ở giai đoạn này chỉ chốt khoá học, chưa đề cập hợp đồng đi Đức.</div>
+  <div class="say"><b>"Em có B1 rồi, sao phải học thêm?"</b> Xem bảng điểm cùng khách. Thiếu kỹ năng nào thì bổ sung đúng kỹ năng đó hoặc tư vấn lộ trình <a class="xref" href="#dir-buhman">Buhman</a>. Nếu đủ chứng chỉ nhưng giao tiếp yếu, đề xuất luyện phỏng vấn trước khi vào đơn.</div>
+  <div class="say"><b>"Để tôi về hỏi cháu."</b> Đặt lịch hẹn có mặt cả hai, chốt ngày cụ thể và gửi trước tài liệu để học viên tham khảo.</div>
+  <div class="say"><b>"Tôi lớn tuổi rồi, có đi được không?"</b> Hỏi về nghề và kinh nghiệm hiện có. Tư vấn hướng <a class="xref" href="#dir-18">§18</a> nếu phù hợp, nói rõ đơn nào nhận và đơn nào không.</div>
+  <div class="say"><b>"Để tôi suy nghĩ thêm."</b> Hỏi khách đang băn khoăn nhất về điều gì: tài chính, gia đình hay tiếng Đức. Giải quyết đúng điểm đó rồi hẹn ngày liên hệ lại.</div>
+  <div class="say"><b>Khách nhắn qua mạng: "Cho xin giá trước."</b> Đưa khoảng chi phí theo từng hướng đi, hỏi 2 câu sàng lọc, sau đó xin 10 phút gọi điện để báo chính xác.</div>
+  <div class="say"><b>Khách tại Đức: "Sợ không kịp hạn cư trú."</b> Xác nhận ngày hết hạn, lập kế hoạch ngược từ mốc đó, ưu tiên các thủ tục bắt buộc.</div>
+  <div class="say"><b>Trung tâm: "Mức thưởng thấp."</b> Trình bày rõ cách tính thưởng và lợi ích hợp tác lâu dài, kèm tỷ lệ học viên đỗ phỏng vấn.</div>
+</section>
+
+
+<section id="b8">
+  <div class="step-h"><span class="n">BƯỚC 8</span><h2>Chốt sale</h2></div>
+  <p class="muted">Luôn chốt thử trước để đo mức sẵn sàng. Khách đồng ý ở bước chốt thử thì mới chuyển sang chốt chính thức.</p>
+  <div class="pair">
+    <div><b>Chốt thử</b> <span class="muted">· loại B</span></div><div>"Lộ trình này có phù hợp với kế hoạch của gia đình mình không ạ?"</div>
+    <div><b>Chốt giả định</b> <span class="muted">· loại A</span></div><div>"Em gửi anh/chị danh sách giấy tờ, mình hoàn thiện trước thứ Sáu nhé."</div>
+    <div><b>Chốt lựa chọn</b> <span class="muted">· loại A</span></div><div>"Gia đình mình thuận tiện ký vào thứ Ba hay thứ Năm ạ?"</div>
+    <div><b>Chốt tóm tắt</b> <span class="muted">· khách thận trọng</span></div><div>"Mình đã thống nhất ngành, thời gian và chi phí. Em chuẩn bị hợp đồng nhé."</div>
+    <div><b>Chốt bước nhỏ</b> <span class="muted">· loại C</span></div><div>"Anh/chị gửi em CV trước, HA kiểm tra hồ sơ miễn phí."</div>
+  </div>
+  <p class="note">Chỉ thông báo "còn ít suất" khi số liệu là thật. Không báo mức giá chưa được phê duyệt.</p>
+</section>
+
+
+<section id="b9">
+  <div class="step-h"><span class="n">BƯỚC 9</span><h2>Đồng hành cùng khách sau khi ký</h2></div>
+  <p class="muted">Ký hợp đồng là lúc khách bắt đầu đặt trọn niềm tin vào HA. Khi được đồng hành chu đáo, khách yên tâm hoàn thiện hồ sơ đúng hạn và sẵn lòng giới thiệu người thân, bạn bè.</p>
+  <div class="grid g3">
+    <div class="card"><b>Ngay sau khi ký</b><ul>
+      <li><span class="why" tabindex="0" data-why="Ngay sau khi ký, khách vừa đặt niềm tin và cần biết ngay mình phải làm gì. Gửi hướng dẫn sớm giúp khách yên tâm và hồ sơ được chuẩn bị đúng hạn.">Trong 24 giờ</span>, gửi khách danh sách giấy tờ cần chuẩn bị và lịch các bước tiếp theo, để khách biết rõ mình cần làm gì.</li>
+      <li>Chủ động báo tiến độ hồ sơ cho học viên và phụ huynh, không để khách phải hỏi.</li>
+      <li>Nhắc trước các mốc quan trọng: phỏng vấn, nhận kết quả, nộp visa.</li></ul></div>
+    <div class="card"><b>Khi học viên đã sang Đức</b><ul>
+      <li>Hỏi thăm học viên <span class="why" tabindex="0" data-why="Tuần đầu ở Đức là giai đoạn bỡ ngỡ nhất. Lời hỏi thăm đúng lúc này được học viên và phụ huynh nhớ lâu, là nền tảng cho việc giới thiệu người quen sau này.">sau tuần đầu tiên</span>, gửi lời chúc mừng đến phụ huynh.</li>
+      <li>Khi học viên đã ổn định, xin phép chia sẻ câu chuyện của bạn ấy.</li>
+      <li>Nhẹ nhàng ngỏ ý: nếu gia đình có người thân, bạn bè quan tâm, HA luôn sẵn sàng tư vấn.</li></ul></div>
+    <div class="card"><b>Khách chưa quyết định</b><ul>
+      <li>Giữ liên lạc nhẹ nhàng, tôn trọng thời gian cân nhắc của khách.</li>
+      <li>Chia sẻ đơn mới phù hợp, mời tham gia webinar và cộng đồng học viên.</li>
+      <li><span class="why" tabindex="0" data-why="Đủ thời gian để tình hình của khách thay đổi (học thêm, có kết quả thi, có đơn mới phù hợp), đồng thời không quá dày khiến khách thấy bị làm phiền.">Sau khoảng 30 ngày</span>, gọi hỏi thăm và đánh giá lại ở <a class="xref" href="#b5">bước 5</a>.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <b>Nguyên tắc chăm sóc khách hàng</b>
+    <ul>
+      <li>Khách nhắn tin: phản hồi <span class="why" tabindex="0" data-why="Khách nhắn tin qua mạng thường hỏi nhiều đơn vị cùng lúc, nơi trả lời trước có lợi thế lớn. Nghiên cứu của Harvard Business Review (2011) cho thấy doanh nghiệp liên hệ trong giờ đầu có khả năng nắm được nhu cầu khách cao hơn khoảng 7 lần so với liên hệ muộn hơn.">trong vòng 1 giờ làm việc</span>. Khách gửi hồ sơ: gọi xác nhận <span class="why" tabindex="0" data-why="Theo nhịp vận hành trong kế hoạch tiếp cận B2C của HA: hồ sơ mới được gọi lại trong 24 giờ. Sau khoảng một ngày, khách bắt đầu quên nội dung đã trao đổi và chuyển sang tìm hiểu nơi khác.">trong vòng 24 giờ</span>.</li>
+      <li>Khách loại A: liên hệ lại <span class="why" tabindex="0" data-why="Khách loại A đã gần quyết định. Liên hệ chậm dễ để khách chọn đơn vị khác hoặc mất hào hứng.">ngay trong ngày</span>. Khách loại B: <span class="why" tabindex="0" data-why="Khách loại B cần thời gian cân nhắc, nhưng quá 2 ngày khách dễ quên nội dung đã trao đổi. Liên hệ lại trong khoảng này vừa tôn trọng khách vừa giữ được mạch tư vấn.">trong vòng 2 ngày</span>.</li>
+      <li>Trả lời đúng điều khách đang hỏi trước, sau đó mới giới thiệu thêm.</li>
+      <li>Khi khách chưa phản hồi, không nhắn dồn dập. Lần liên hệ sau nên mang đến cho khách một thông tin mới, như đơn mới hoặc lịch phỏng vấn.</li>
+      <li>Sau mỗi lần trao đổi, cập nhật vào hệ thống CRM: chân dung, nguồn, hướng đi, điểm đánh giá, lý do khách chưa đồng ý (nếu có) và ngày hẹn liên hệ lại.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Tham khảo: BANT (IBM), SPIN Selling (Neil Rackham), The Challenger Sale (Dixon và Adamson), mô hình DISC, mô hình LAER. Mốc phản hồi 1 giờ theo nghiên cứu "The Short Life of Online Sales Leads", Harvard Business Review (2011). Hướng đi và thứ tự ưu tiên theo kế hoạch tiếp cận khách hàng B2C du học của HA. Chân dung khách hàng và kế hoạch tư vấn là đề xuất cho HAG.
+</footer>
+</main>
+</div>
+
+<div class="cmt-banner" id="cmtBanner">Chế độ bình luận: bôi đen đoạn chữ cần góp ý. <button type="button" id="cmtOff" style="margin-left:8px;font:inherit;font-size:13px;font-weight:600;border:1.5px solid #1F2328;background:transparent;border-radius:6px;padding:2px 8px;cursor:pointer">Tắt</button></div>
+<div class="cmt-fab" id="cmtFab">
+  <button type="button" id="cmtMode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Bình luận</span></button>
+  <button type="button" id="cmtOpen" aria-controls="cmtPanel"><span>Danh sách</span><span class="badge" id="cmtCount">0</span></button>
+</div>
+<aside class="cmt-panel" id="cmtPanel" aria-label="Danh sách bình luận">
+  <div class="cmt-ph">
+    <div class="t"><b>Bình luận</b><button type="button" id="cmtClose">Đóng</button></div>
+    <div class="cmt-tabs"><button type="button" class="on" data-f="open">Đang mở</button><button type="button" data-f="done">Đã xử lý</button><button type="button" data-f="all">Tất cả</button></div>
+    <div class="cmt-mode" id="cmtModeInfo"></div>
+  </div>
+  <div class="cmt-list" id="cmtList"></div>
+</aside>
+<div class="cmt-toast" id="cmtToast"></div>
+<script>
+const SETS = {
+  vn: { max:15, hot:11, warm:6, crit:[
+    ['Mức độ rõ ràng của nhu cầu','Khách đã biết mình muốn đi theo hướng nào chưa?',['Mới tìm hiểu, chưa có định hướng','Có ý định sang Đức, chưa chọn hướng','Đã chọn ngành hoặc hướng đi','Đã chọn đơn hoặc nơi học cụ thể']],
+    ['Khả năng tài chính','Gia đình đã chuẩn bị chi phí cho lộ trình đến đâu?',['Chưa biết chi phí','Đã biết chi phí, chưa có nguồn','Đã có phương án tài chính (gia đình, vay)','Sẵn sàng đặt cọc']],
+    ['Người quyết định','Người chi trả và quyết định cuối cùng đã tham gia tư vấn chưa?',['Chưa biết ai quyết định','Đã biết, chưa liên hệ được','Người quyết định đã được tư vấn','Người đi và người quyết định đã thống nhất']],
+    ['Thời điểm khách muốn đi','Khách dự định bắt đầu lộ trình hoặc sang Đức khi nào?',['Hơn 12 tháng nữa hoặc chưa có kế hoạch','Trong 6 đến 12 tháng tới','Trong 3 đến 6 tháng tới','Trong vòng 3 tháng tới']],
+    ['Trình độ tiếng Đức và hồ sơ','Khách đã có chứng chỉ và giấy tờ đến đâu?',['Chưa học tiếng Đức','Đang học A1 hoặc A2','Có A2 đang ôn thi B1, hoặc B1 chưa đủ 4 kỹ năng','Có B1 trở lên đủ 4 kỹ năng, giấy tờ đầy đủ']]
+  ]},
+  de: { max:15, hot:11, warm:6, crit:[
+    ['Mức độ rõ ràng của nhu cầu','Khách đã biết mình muốn làm gì tiếp theo tại Đức chưa?',['Chưa rõ muốn làm gì tiếp','Có ý định, chưa chọn hướng','Đã chọn hướng: chuyển diện, đổi nơi học hoặc đổi việc','Đã có nơi nhận hoặc lịch phỏng vấn cụ thể']],
+    ['Khả năng chi trả dịch vụ','Khách hoặc gia đình đã sẵn sàng cho chi phí dịch vụ hồ sơ chưa?',['Chưa biết chi phí dịch vụ','Đã biết, chưa có nguồn','Đã có phương án (bản thân hoặc gia đình)','Sẵn sàng thanh toán']],
+    ['Người quyết định','Khách tự quyết hay cần gia đình ở Việt Nam đồng ý?',['Gia đình chưa biết, khách chưa tự quyết','Gia đình đã biết, chưa đồng ý','Gia đình đã được tư vấn','Khách tự quyết hoặc gia đình đã thống nhất']],
+    ['Tiếng Đức và hồ sơ tại Đức','Khách đã có chứng chỉ và giấy tờ để nộp nơi mới chưa?',['Dưới B1, chưa có giấy tờ','Có B1, còn thiếu giấy tờ','Có B1, đủ CV và thư xin học nghề hoặc xin việc','Có B1 trở lên, hồ sơ đủ, có xác nhận của nơi học hoặc nơi làm cũ']],
+    ['Mức độ chủ động của khách','Khách tự làm được đến đâu trong việc tìm nơi mới?',['Chờ người khác lo hoàn toàn','Chỉ làm khi được nhắc','Tự tìm hiểu, đã gửi một số hồ sơ','Đã có kết quả phỏng vấn hoặc làm thử']]
+  ]},
+  doitac: { max:15, hot:11, warm:6, crit:[
+    ['Số lượng học viên gửi sang','Trung tâm gửi học viên đều đặn đến mức nào?',['Chưa rõ','Ít, không đều','Đều đặn mỗi khoá','Đều đặn và đúng ngành HA đang tuyển']],
+    ['Chất lượng hồ sơ','Hồ sơ trung tâm gửi có đầy đủ và qua được phỏng vấn không?',['Chưa gửi hồ sơ','Thường thiếu, ít người qua vòng 1','Khoảng một nửa qua vòng 1','Phần lớn qua vòng 1']],
+    ['Mức độ hợp tác','Trung tâm phản hồi và cập nhật hồ sơ thế nào?',['Khó liên lạc','Phản hồi chậm','Cập nhật đúng hạn','Chủ động, liên lạc thường xuyên']],
+    ['Người quyết định','HA đã làm việc trực tiếp với chủ trung tâm chưa?',['Mới làm việc với nhân viên','Đã trao đổi với chủ trung tâm','Chủ trung tâm đã gặp HA','Chủ trung tâm trực tiếp theo dõi']],
+    ['Mức độ cam kết','Hai bên đã ràng buộc hợp tác đến đâu?',['Chưa có','Đã nhận quy chế, bảng giá','Đã ký hợp đồng cộng tác','Đã có học viên trúng tuyển']]
+  ]}
+};
+const PERSONA = {
+  V1:'Hướng đi: chăm sóc định kỳ, sau đó A1–A2 cấp tốc. Mời tham gia cộng đồng và webinar phụ huynh.',
+  V2:'Hướng đi: A1–A2 cấp tốc. Đặt lịch tư vấn có phụ huynh, chốt khoá A1.',
+  V3:'Hướng đi: Ausbildung. Khai thác nhu cầu, kiểm tra hồ sơ, đối chiếu đơn có lịch phỏng vấn sau ngày thi B1.',
+  V4:'Hướng đi: Ausbildung (hoặc §17 nếu chưa khớp đơn). Xác minh chứng chỉ, khai thác nhu cầu, đối chiếu bảng đơn rồi mới giới thiệu đơn.',
+  V4a:'Hướng đi: Buhman, hoặc bổ sung kỹ năng còn thiếu và thi lại. Xem bảng điểm trước khi tư vấn.',
+  V4b:'Hướng đi: Ausbildung kèm luyện phỏng vấn; chuyển Buhman nếu giao tiếp quá yếu.',
+  V5:'Hướng đi: A1–A2 cấp tốc. Học tiếng song song với chương trình tại trường.',
+  V6:'Hướng đi: A1–A2 cấp tốc, hoặc §18 nếu bằng đúng ngành. Kiểm tra bằng cấp trước.',
+  V7:'Hướng đi: §18. Kiểm tra hồ sơ nghề, xây dựng lộ trình tiếng.',
+  V8:'Hướng đi: §18. Tư vấn có mặt vợ hoặc chồng, nói rõ đơn nào phù hợp.',
+  V9:'Hướng đi: Ausbildung hoặc Buhman sau khi rà soát. Phân tích nguyên nhân lần trước.',
+  V10:'Hướng đi: §18 hoặc A1–A2 cấp tốc. Tận dụng kinh nghiệm làm việc ở nước ngoài.',
+  V11:'Hướng đi: Buhman. Tìm hiểu lý do không đủ điều kiện đại học, đánh giá hồ sơ trước khi tư vấn.',
+  D7:'Hướng đi: Buhman hoặc chuyển sang học nghề tại Đức. Xác nhận ngay ngày hết hạn cư trú.',
+  D8:'Hướng đi: đổi nơi học tại Đức, xử lý gấp. Xin văn bản chấm dứt, chuyển đội HA tại Đức ngay trong ngày.',
+  D9:'Hướng đi: ôn thi lại, đổi nơi học tại Đức nếu cần. Xác định phần trượt và lịch thi lại.',
+  D10:'Xử lý riêng: báo quản lý và đội HA tại Đức. Lắng nghe, giữ kín thông tin.',
+  D1:'Hướng đi: chuyển diện tại Đức. Chuyển đội HA tại Đức, xác nhận ngày hết hạn cư trú.',
+  D2:'Hướng đi: chuyển diện tại Đức. Chuyển đội HA tại Đức, xem kết quả học tập hiện tại.',
+  D3:'Hướng đi: chuyển diện tại Đức. Lập kế hoạch ngược từ ngày hết hạn.',
+  D4:'Hướng đi: đổi nơi học tại Đức. Rà soát hợp đồng học nghề hiện tại trước khi tìm nơi mới.',
+  D5:'Hướng đi: đổi việc tại Đức. Người thân được bảo lãnh lập hồ sơ khách mới nhóm V.',
+  D6:'Hướng đi: chuyển diện tại Đức. Chuyển đội HA tại Đức ngay, báo cáo tiến độ hằng tuần.'
+};
+const PLANS = {
+  V1:{lo:'Còn sớm, chưa định hướng nghề; phụ huynh lo ảnh hưởng việc học',ai:'Phụ huynh',path:'Chăm sóc định kỳ, sau đó A1–A2 cấp tốc',muc:'Duy trì liên hệ, khuyến khích học tiếng sớm',
+    plan:['Lần đầu: giới thiệu ngắn về du học nghề Đức, xin Zalo của học sinh và phụ huynh.','Tuần đầu: mời phụ huynh tham gia webinar hoặc cộng đồng phụ huynh.','Hằng tháng: chia sẻ câu chuyện học viên hoặc bảng đơn mới.','Hè lớp 11: mời học thử tiếng Đức A1.','Đầu lớp 12: chuyển sang kế hoạch V2.'],
+    mo:'Em còn nhiều thời gian nên chưa cần quyết định ngay. Anh/chị gửi em và bố mẹ một số thông tin để tham khảo trước nhé.',hoi:['Em thích làm công việc gì?','Bố mẹ đã từng tìm hiểu về du học nghề Đức chưa?'],
+    tc:['Còn sớm, để sau tính.','Đúng là chưa cần quyết định. Mình giữ liên lạc, khi em lên lớp 12 anh/chị sẽ trao đổi cụ thể hơn.'],tranh:'Không thúc ép, không báo giá trọn gói.'},
+  V2:{lo:'Thời gian học tiếng, tổng chi phí, con còn nhỏ, xa gia đình',ai:'Phụ huynh',path:'A1–A2 cấp tốc',muc:'Buổi tư vấn có phụ huynh, chốt khoá A1',
+    plan:['Lần đầu: hỏi ngành nghề yêu thích, xin số điện thoại phụ huynh.','Trong 3 ngày: đặt lịch tư vấn có phụ huynh (trực tiếp hoặc gọi video).','Buổi tư vấn: trình bày lộ trình từ A1 đến khi bay, chi phí theo từng giai đoạn, các mốc thời gian.','Sau buổi: gửi bản tóm tắt bằng văn bản, hẹn ngày phản hồi.','Chốt: đăng ký khoá A1 với ngày khai giảng cụ thể.'],
+    mo:'Chưa biết tiếng là điểm xuất phát của phần lớn học viên HA, em hoàn toàn yên tâm.',hoi:['Em dự định thi đại học hay đi ngay sau tốt nghiệp?','Bố mẹ băn khoăn nhất điều gì?'],
+    tc:['Con còn nhỏ, chưa biết tiếng.','Giai đoạn này mình chỉ cần học A1. Khi con đạt trình độ, gia đình mới cần quyết định chọn đơn.'],tranh:'Không chốt hợp đồng đi Đức ngay buổi đầu.'},
+  V3:{lo:'Kịp kỳ tuyển không, khả năng đỗ phỏng vấn',ai:'Học viên và phụ huynh',path:'Ausbildung',muc:'Nhận CV, giữ suất đơn kỳ gần nhất',
+    plan:['Lần đầu: xác nhận trình độ, xem chứng chỉ A2 và ngày thi B1 dự kiến.','Khai thác nhu cầu: ngành mong muốn, khu vực, thời điểm muốn bay.','Nhận CV, kiểm tra hồ sơ và điều kiện (tuổi, học vấn, giấy tờ).','Xác định người quyết định và khả năng tài chính.','Đối chiếu bảng đơn tuần, chọn đơn có lịch phỏng vấn sau ngày thi B1.','Trình bày 1 đến 2 đơn phù hợp kèm các mốc thời gian.','Tư vấn chi phí và lộ trình với phụ huynh.','Chốt: ký giữ suất, bắt đầu luyện phỏng vấn.'],
+    mo:'Với trình độ A2 hiện tại, em đã có thể chuẩn bị cho kỳ tuyển gần nhất. Mình cùng xem đơn phù hợp nhé.',hoi:['Em dự kiến thi B1 vào thời điểm nào?','Trong các đơn đang mở, em quan tâm ngành nào?'],
+    tc:['Em đợi thi B1 xong mới làm hồ sơ.','Chuẩn bị hồ sơ song song sẽ giúp em kịp kỳ này. Nếu đợi đến khi có kết quả, em có thể lỡ một kỳ tuyển.'],tranh:'Không cam kết chắc chắn đỗ phỏng vấn.'},
+  V4:{lo:'Chọn đơn nào, lịch phỏng vấn, chi phí',ai:'Học viên (phụ huynh nếu chi trả)',path:'Ausbildung, hoặc §17 nếu chưa khớp đơn',muc:'Chọn đúng đơn, ký hợp đồng',
+    plan:['Lần đầu: nhận chứng chỉ và CV; xác minh loại chứng chỉ, nơi thi, ngày thi, đủ 4 kỹ năng.','Khai thác nhu cầu: ngành mong muốn, khu vực, thời điểm có thể bay, kỳ vọng thu nhập.','Kiểm tra điều kiện: tuổi, học vấn, giấy tờ cá nhân.','Xác định người quyết định và khả năng tài chính.','Đối chiếu bảng đơn tuần, chọn 1 đến 2 đơn khớp nhất. Không có đơn khớp: tư vấn §17.','Trình bày đơn: doanh nghiệp, vị trí, lương, nơi ở, lịch phỏng vấn; giải đáp thắc mắc.','Tư vấn chi phí và hợp đồng với người quyết định; chốt ký.','Đặt lịch phỏng vấn vòng 1 với HA, luyện phỏng vấn trước vòng 2 với doanh nghiệp.'],
+    mo:'Em đã có B1 là lợi thế lớn. Anh/chị cần hỏi em vài thông tin để tìm đơn phù hợp nhất.',hoi:['Em muốn làm ngành nào, ở khu vực nào?','Thời điểm sớm nhất em có thể bay là khi nào?'],
+    tc:['Em muốn tham khảo thêm đơn vị khác.','Em cứ tham khảo. Đơn này sắp đến lịch phỏng vấn, anh/chị giữ suất cho em đến hết ngày mai được không?'],tranh:'Không giới thiệu đơn khi chưa xác minh chứng chỉ và chưa hỏi rõ nhu cầu.'},
+  V4a:{lo:'Phải thi lại phần còn thiếu, tốn thêm thời gian và chi phí; lo lỡ đơn',ai:'Học viên và phụ huynh',path:'Buhman, hoặc bổ sung kỹ năng rồi vào Ausbildung',muc:'Xác định kỹ năng còn thiếu, chốt hướng bổ sung',
+    plan:['Lần đầu: xem bảng điểm, xác định kỹ năng chưa đạt (Nghe, Đọc, Viết hay Nói) và mức điểm còn thiếu.','Kiểm tra kỳ thi khách đã dự có cho thi lại riêng phần thiếu không, và đơn mục tiêu có yêu cầu đủ 4 kỹ năng không.','Trong 3 ngày: đề xuất phương án: bổ sung kỹ năng và thi lại, hoặc lộ trình Buhman.','Nếu thi lại kịp mốc: giữ suất đơn, chuẩn bị hồ sơ song song.','Chốt: đăng ký khoá bổ sung và lịch thi, hoặc chuyển hồ sơ Buhman.'],
+    mo:'Em đã đạt phần lớn các kỹ năng, giờ mình chỉ cần bổ sung đúng phần còn thiếu.',hoi:['Em chưa đạt kỹ năng nào, được bao nhiêu điểm?','Em thi ở đâu, vào thời điểm nào?'],
+    tc:['Em có B1 rồi, sao còn phải học thêm?','Chứng chỉ chưa đủ kỹ năng thì nhiều đơn chưa tiếp nhận. Bổ sung xong phần này, em sẽ đủ điều kiện vào đơn.'],tranh:'Không nói "thiếu một kỹ năng không ảnh hưởng" khi chưa đối chiếu yêu cầu của đơn.'},
+  V4b:{lo:'Lo trượt phỏng vấn, ngại giao tiếp bằng tiếng Đức',ai:'Học viên',path:'Ausbildung kèm luyện phỏng vấn; Buhman nếu quá yếu',muc:'Đánh giá khả năng giao tiếp, chốt luyện phỏng vấn',
+    plan:['Lần đầu: nhờ giáo viên kiểm tra giao tiếp 5 phút để đánh giá trình độ thực tế.','Giao tiếp đạt: thực hiện đủ các bước như V4 (khai thác nhu cầu, kiểm tra điều kiện, đối chiếu đơn), kèm luyện phỏng vấn.','Giao tiếp còn yếu: khoá luyện nói và 2 đến 3 buổi phỏng vấn thử trước vòng 1.','Giao tiếp quá yếu: tư vấn lộ trình Buhman.','Phỏng vấn thử lần cuối trước vòng 2 với doanh nghiệp.'],
+    mo:'Có B1 là nền tảng tốt. Mình luyện thêm phần giao tiếp để em tự tin khi phỏng vấn.',hoi:['Em đã từng trò chuyện với người Đức chưa?','Em tự đánh giá kỹ năng nào của mình yếu nhất?'],
+    tc:['Em có B1 rồi, không cần luyện thêm.','Doanh nghiệp Đức phỏng vấn trực tiếp bằng lời nói. Vài buổi luyện tập giúp em không bị trượt vì thiếu tự tin.'],tranh:'Không đưa vào phỏng vấn thật khi chưa phỏng vấn thử.'},
+  V5:{lo:'Gián đoạn việc học, bố mẹ chưa đồng ý',ai:'Học viên và bố mẹ',path:'A1–A2 cấp tốc',muc:'Chốt học tiếng song song',
+    plan:['Lần đầu: hỏi ngành học, năm học hiện tại.','Đề xuất học tiếng song song, chưa cần dừng việc học.','Đặt lịch tư vấn có bố mẹ.','Chốt khoá A1 buổi tối hoặc cuối tuần.','Khi đạt A2: chuyển sang kế hoạch V3.'],
+    mo:'Em không cần dừng việc học. Mình học tiếng song song, khi đủ trình độ sẽ tính bước tiếp theo.',hoi:['Em đang học năm mấy, ngành gì?','Sau khi tốt nghiệp em định hướng thế nào?'],
+    tc:['Bố mẹ muốn em học xong đại học.','Học tiếng song song giúp em có thêm lựa chọn khi ra trường. Anh/chị sẵn sàng trao đổi cùng em với bố mẹ.'],tranh:'Không khuyên dừng việc học.'},
+  V6:{lo:'Lãng phí bằng cấp, tuổi, phải bắt đầu lại',ai:'Bản thân, gia đình',path:'A1–A2 cấp tốc, hoặc §18 nếu bằng đúng ngành',muc:'Đánh giá bằng cấp để chọn đúng hướng',
+    plan:['Lần đầu: nhận bằng, bảng điểm, thông tin kinh nghiệm làm việc.','Trong 3 ngày: phản hồi kết quả đánh giá và hướng đi đề xuất.','Tư vấn chi phí, thời gian theo hướng đã chọn.','Chốt khoá tiếng hoặc hồ sơ công nhận bằng.','Tiếp tục theo kế hoạch V3 hoặc V7.'],
+    mo:'Bằng cấp của em có thể là lợi thế. Anh/chị đánh giá trước, sau đó mình chọn hướng phù hợp.',hoi:['Em học ngành gì, tốt nghiệp được bao lâu?','Hiện tại em đang làm công việc gì?'],
+    tc:['Học nghề lại thì lãng phí bằng.','Học nghề tại Đức vẫn có lương trong quá trình học. Nếu bằng đúng ngành, mình sẽ tư vấn hướng §18.'],tranh:'Không khẳng định bằng được công nhận khi chưa đánh giá.'},
+  V7:{lo:'Thu nhập, công nhận tay nghề, gia đình ở lại',ai:'Bản thân, vợ hoặc chồng',path:'§18',muc:'Nhận hồ sơ nghề, xây dựng lộ trình tiếng',
+    plan:['Lần đầu: hỏi nghề, số năm kinh nghiệm, giấy tờ chứng minh.','Trong 3 ngày: giới thiệu đơn phù hợp và yêu cầu tiếng Đức.','Tư vấn có vợ hoặc chồng: thu nhập, kế hoạch bảo lãnh gia đình.','Chốt khoá tiếng theo yêu cầu đơn.','Chuẩn bị hồ sơ nghề song song.'],
+    mo:'Đức đang rất cần lao động có tay nghề. Mình cùng xem nghề của anh/chị phù hợp với đơn nào.',hoi:['Anh/chị làm nghề này bao lâu, có giấy tờ chứng minh nào?','Gia đình đã đồng thuận chưa?'],
+    tc:['Đi rồi vợ con ở nhà thế nào?','Mình cùng xem lộ trình bảo lãnh gia đình. Em xin phép trao đổi với cả anh/chị nhà nhé.'],tranh:'Không nêu mức lương khi đơn chưa công bố.'},
+  V8:{lo:'Tuổi tác, khả năng đi được, gia đình',ai:'Vợ hoặc chồng',path:'§18',muc:'Tư vấn thẳng thắn, có mặt vợ hoặc chồng',
+    plan:['Lần đầu: hỏi tuổi, nghề, kinh nghiệm.','Nói rõ đơn nào phù hợp, đơn nào không.','Đặt lịch tư vấn có vợ hoặc chồng.','Chốt học tiếng hoặc hồ sơ nghề.','Chưa có đơn phù hợp: liên hệ lại hằng tháng.'],
+    mo:'Với độ tuổi của anh/chị vẫn có những đơn phù hợp, mình xem cụ thể nhé.',hoi:['Anh/chị đang làm nghề gì?','Gia đình dự định đi một người hay cả gia đình?'],
+    tc:['Lớn tuổi rồi, học tiếng không nổi.','Nhiều học viên HA trên 30 tuổi vẫn đạt B1. Anh/chị học thử một tháng rồi quyết định.'],tranh:'Không cam kết có đơn khi chưa xem hồ sơ.'},
+  V9:{lo:'Mất niềm tin, sợ trượt lần nữa, đã tốn chi phí',ai:'Bản thân, gia đình',path:'Ausbildung hoặc Buhman sau rà soát',muc:'Rà soát hồ sơ, xây dựng lại niềm tin',
+    plan:['Lần đầu: lắng nghe toàn bộ trải nghiệm, không nhận xét về đơn vị cũ.','Nhận hồ sơ cũ và kết quả lần trước.','Trong 3 ngày: phân tích nguyên nhân và phương án khắc phục.','Mời đến văn phòng, kết nối với học viên đã sang Đức.','Chốt: hợp đồng minh bạch từng khoản.'],
+    mo:'Em chia sẻ giúp anh/chị lần trước vướng ở khâu nào, mình cùng xem lại hồ sơ nhé.',hoi:['Lần trước em dừng ở bước nào?','Em còn giữ hồ sơ cũ không?'],
+    tc:['Em sợ mất tiền thêm lần nữa.','Hợp đồng ghi rõ từng khoản và thời điểm thanh toán. Em đọc trước, chỗ nào chưa rõ anh/chị giải thích.'],tranh:'Không nhận xét tiêu cực về đơn vị cũ.'},
+  V10:{lo:'Học ngôn ngữ mới, chi phí, so sánh với nước đã đi',ai:'Bản thân',path:'§18 hoặc A1–A2 cấp tốc',muc:'Tận dụng kinh nghiệm, chốt học tiếng',
+    plan:['Lần đầu: hỏi nước đã làm việc, ngành nghề, thời gian.','So sánh Đức với nước đã đi: định cư lâu dài, bảo lãnh gia đình.','Chọn đơn theo ngành nghề đã làm.','Chốt khoá tiếng.','Chuẩn bị hồ sơ nghề song song.'],
+    mo:'Kinh nghiệm làm việc ở nước ngoài là lợi thế lớn của anh/chị.',hoi:['Anh/chị đã làm công việc gì, trong bao lâu?','Điều gì khiến anh/chị chọn Đức lần này?'],
+    tc:['Tiếng Đức khó quá.','Anh/chị đã từng học một ngoại ngữ mới nên sẽ quen phương pháp. Mình bắt đầu bằng khoá A1.'],tranh:'Không so sánh tiêu cực với nước khách đã đi.'},
+  V11:{lo:'Đã lỡ con đường đại học, lo mất thời gian và chi phí đã bỏ ra',ai:'Học viên và phụ huynh',path:'Buhman',muc:'Tư vấn lộ trình Buhman, chuyển hồ sơ',
+    plan:['Lần đầu: tìm hiểu lý do không đủ điều kiện: quá số năm sau tốt nghiệp, quá tuổi, học lực hoặc tiếng chưa đạt.','Nhận học bạ, bằng tốt nghiệp, chứng chỉ tiếng để đánh giá.','Khai thác nhu cầu: ngành mong muốn, mục tiêu lâu dài, khả năng tài chính.','Trình bày lộ trình Buhman như một hướng thay thế phù hợp.','Đặt lịch tư vấn có phụ huynh, chuyển hồ sơ cho bộ phận phụ trách Buhman.'],
+    mo:'Không đủ điều kiện đại học không có nghĩa là hết cơ hội sang Đức. Mình cùng xem hướng phù hợp với em.',hoi:['Em tốt nghiệp năm nào, đã học tiếng đến trình độ nào?','Sau này em muốn theo ngành gì?'],
+    tc:['Em chỉ muốn học đại học thôi.','Anh/chị hiểu. Mình xem lộ trình Buhman trước, rồi so sánh với điều kiện đại học hiện tại để em quyết định.'],tranh:'Không cam kết khả năng quay lại đại học khi chưa có căn cứ.'},
+  D7:{lo:'Thời hạn cư trú, áp lực gia đình, mất tự tin sau khi trượt',ai:'Bản thân, gia đình tại Việt Nam',path:'Buhman, hoặc chuyển sang học nghề tại Đức',muc:'Có hướng đi mới trước khi hết hạn cư trú',
+    plan:['Ngay lần đầu: xác nhận kết quả thi và ngày hết hạn giấy phép cư trú.','Trong 24 giờ: chuyển đội HA tại Đức nắm tình hình.','Đánh giá trình độ tiếng và kết quả học tập.','Tư vấn 2 phương án: lộ trình Buhman hoặc chuyển sang học nghề.','Trao đổi cùng gia đình tại Việt Nam, chốt phương án trước ngày hết hạn.'],
+    mo:'Trượt kỳ dự bị không phải là hết đường. Mình xem ngay các phương án còn lại cho em.',hoi:['Em trượt kỳ thi đầu vào hay kỳ thi cuối khoá?','Giấy phép của em còn hạn đến khi nào?'],
+    tc:['Em muốn thi lại dự bị.','Nếu còn đủ điều kiện thi lại thì em cứ cân nhắc. Song song, mình chuẩn bị sẵn phương án dự phòng để không bị lỡ hạn.'],tranh:'Không để khách quá một tuần không có cập nhật tiến độ.'},
+  D8:{lo:'Mất chỗ học, giấy phép cư trú bị ảnh hưởng, áp lực từ gia đình',ai:'Bản thân, gia đình tại Việt Nam',path:'Đổi nơi học tại Đức, xử lý gấp',muc:'Tìm nơi học mới trong thời gian sớm nhất',
+    plan:['Ngay lần đầu: xác nhận ngày nhận thông báo chấm dứt, lý do và ngày có hiệu lực; xin bản chụp văn bản.','Trong ngày: chuyển đội HA tại Đức để xác định các thủ tục cần làm ngay.','Tìm hiểu nguyên nhân thật (kết quả học, kỷ luật, mâu thuẫn, ngôn ngữ) để không lặp lại ở nơi mới.','Hoàn thiện hồ sơ xin học nghề mới, ưu tiên nơi cùng ngành để giữ được quá trình đã học.','Cập nhật tiến độ hằng tuần cho học viên và gia đình đến khi có hợp đồng mới.'],
+    mo:'Anh/chị biết em đang rất lo. Việc đầu tiên là nắm rõ ngày có hiệu lực, sau đó mình xử lý từng việc một.',hoi:['Em nhận thông báo chấm dứt từ ngày nào, có hiệu lực khi nào?','Nơi học đưa ra lý do gì?'],
+    tc:['Em muốn về Việt Nam luôn.','Mình chưa cần quyết ngay. Anh/chị cùng em tìm nơi học mới trước, nếu không phù hợp thì em mới cân nhắc về.'],tranh:'Không đổ lỗi cho học viên, không nhận xét về nơi học cũ. Không cam kết chắc chắn tìm được nơi mới trong thời hạn.'},
+  D9:{lo:'Kéo dài thời gian học, ảnh hưởng hợp đồng và giấy phép, mất tự tin',ai:'Bản thân',path:'Ôn thi lại; đổi nơi học tại Đức nếu cần',muc:'Có kế hoạch thi lại và giữ được hợp đồng học nghề',
+    plan:['Lần đầu: xác nhận kỳ thi trượt (giữa khoá hay cuối khoá), phần trượt và lịch thi lại.','Cùng đội HA tại Đức trao đổi với nơi học về việc kéo dài hợp đồng nếu cần.','Đánh giá nguyên nhân: tiếng chuyên ngành, lý thuyết hay thực hành.','Đề xuất lớp bổ trợ hoặc người kèm ôn phù hợp.','Theo dõi tiến độ ôn thi, nhắc lịch thi và hỏi thăm sau kỳ thi lại.'],
+    mo:'Trượt một lần là chuyện nhiều bạn đã gặp. Mình cùng xem em cần bổ sung phần nào để kỳ sau đạt.',hoi:['Em trượt phần lý thuyết hay thực hành?','Nơi học đã trao đổi gì với em về việc thi lại?'],
+    tc:['Em không muốn học tiếp nữa.','Em đã đi được một chặng dài rồi. Mình xác định đúng phần còn yếu, có người kèm ôn, rồi em hãy quyết định.'],tranh:'Không gây áp lực, không so sánh với bạn khác.'},
+  D10:{lo:'Sức khoẻ, tâm lý, gia đình, mâu thuẫn nơi học hoặc tài chính; thường ngại chia sẻ',ai:'Bản thân, gia đình tại Việt Nam',path:'Xử lý riêng cùng quản lý và đội HA tại Đức',muc:'Hiểu đúng vấn đề, có hướng hỗ trợ phù hợp',
+    plan:['Lần đầu: lắng nghe, không phán xét. Hỏi khách hiện có an toàn không; trường hợp khẩn cấp, hướng dẫn gọi 112.','Báo ngay cho quản lý. Trường hợp nhạy cảm, chỉ người được phân công tiếp tục trao đổi.','Đội HA tại Đức liên hệ trực tiếp, xác định vấn đề và những nơi có thể hỗ trợ (nơi học, bác sĩ, phòng tư vấn).','Cùng khách thống nhất phương án: tiếp tục, tạm dừng, đổi nơi học hoặc về nước.','Theo dõi sát, chỉ báo gia đình ở mức khách đồng ý chia sẻ.'],
+    mo:'Em cứ chia sẻ với anh/chị, mọi điều em nói đều được giữ kín.',hoi:['Hiện tại em có an toàn không?','Em muốn anh/chị hỗ trợ việc gì trước?'],
+    tc:['Em không muốn gia đình biết.','Anh/chị tôn trọng điều đó. Mình cùng giải quyết trước, khi nào em sẵn sàng thì mới báo gia đình.'],tranh:'Không chia sẻ thông tin khi khách chưa đồng ý, trừ khi an toàn của khách bị đe doạ. Không tự xử lý một mình.'},
+  D1:{lo:'Thời hạn cư trú, tìm chỗ học nghề kịp thời',ai:'Bản thân (gia đình tại Việt Nam chi trả)',path:'Chuyển diện tại Đức',muc:'Ký dịch vụ hồ sơ, chuyển đội HA tại Đức',
+    plan:['Ngay lần đầu: xác nhận ngày hết hạn giấy phép và trình độ tiếng.','Trong 24 giờ: đội HA tại Đức liên hệ hoặc đặt lịch gặp.','Tuần 1: hoàn thiện CV, thư xin học nghề bằng tiếng Đức.','Từ tuần 2: gửi hồ sơ, tham gia làm thử.','Có hợp đồng học nghề: làm thủ tục chuyển diện trước ngày hết hạn.'],
+    mo:'Em cho anh/chị biết giấy phép còn hạn đến ngày nào, mình lập kế hoạch ngược từ mốc đó.',hoi:['Giấy phép của em hết hạn ngày nào?','Em đã có chứng chỉ tiếng Đức nào?'],
+    tc:['Em tự tìm được.','Em cứ tìm song song. HA hỗ trợ hồ sơ và thủ tục để em không bị lỡ hạn.'],tranh:'Không cam kết chắc chắn có chỗ học.'},
+  D2:{lo:'Kết quả học chưa tốt, áp lực gia đình, thời hạn',ai:'Bản thân, gia đình tại Việt Nam',path:'Chuyển diện tại Đức',muc:'Chuyển đội HA tại Đức, chọn nghề phù hợp',
+    plan:['Lần đầu: hỏi chương trình đang học, kết quả, ngày hết hạn giấy phép.','Trong 24 giờ: đội HA tại Đức đặt lịch gặp.','Chọn nghề gần với ngành đang học.','Hoàn thiện CV, thư xin học nghề, gửi hồ sơ.','Có hợp đồng: làm thủ tục chuyển diện.'],
+    mo:'Chuyển sang học nghề là lựa chọn của nhiều bạn và mang lại công việc ổn định.',hoi:['Em đang học năm mấy, gặp khó khăn ở đâu?','Gia đình đã biết em muốn chuyển hướng chưa?'],
+    tc:['Em sợ bố mẹ không đồng ý.','Anh/chị có thể cùng em trao đổi với bố mẹ về lộ trình và thu nhập khi học nghề.'],tranh:'Không cam kết thời gian xử lý thủ tục.'},
+  D3:{lo:'Sắp hết hạn, chưa có kế hoạch tiếp theo',ai:'Bản thân',path:'Chuyển diện tại Đức',muc:'Lập kế hoạch từ ngày hết hạn, ký dịch vụ hồ sơ',
+    plan:['Ngay lần đầu: xác nhận ngày hết hạn, trình độ tiếng, ngành muốn học.','Trong 24 giờ: đội HA tại Đức liên hệ.','Tuần 1: hoàn thiện CV, thư xin học nghề; xin thư giới thiệu từ gia đình chủ nhà hoặc nơi tình nguyện.','Gửi hồ sơ, tham gia làm thử.','Có hợp đồng: làm thủ tục chuyển diện trước ngày hết hạn.'],
+    mo:'Thời gian em đang ở Đức là lợi thế, mình cần tận dụng trước khi hết hạn.',hoi:['Em còn bao lâu nữa thì hết hạn?','Gia đình chủ nhà có hỗ trợ em không?'],
+    tc:['Em định về Việt Nam rồi tính tiếp.','Về rồi sang lại sẽ tốn thêm thời gian và chi phí. Mình tận dụng thời gian còn lại để tìm chỗ.'],tranh:'Không để khách chờ: cập nhật tiến độ hằng tuần.'},
+  D4:{lo:'Mất chỗ học, giấy phép gắn với nơi học hiện tại',ai:'Bản thân',path:'Đổi nơi học tại Đức',muc:'Rà soát hợp đồng, tìm nơi mới an toàn',
+    plan:['Lần đầu: tìm hiểu lý do muốn đổi (ngành không phù hợp, chủ, nơi ở).','Rà soát hợp đồng học nghề và giấy phép hiện tại.','Khuyến nghị giữ nơi cũ đến khi có nơi mới.','Tìm nơi mới, tham gia làm thử.','Có hợp đồng mới: làm thủ tục chuyển.'],
+    mo:'Em chưa nên dừng ở nơi hiện tại. Mình tìm được nơi mới rồi mới chuyển.',hoi:['Em muốn đổi vì ngành nghề hay vì nơi làm?','Hợp đồng hiện tại còn bao lâu?'],
+    tc:['Em muốn nghỉ ngay.','Nghỉ trước khi có nơi mới có thể ảnh hưởng giấy phép cư trú. Mình xử lý song song để đảm bảo an toàn.'],tranh:'Không khuyên dừng nơi cũ khi chưa có nơi mới.'},
+  D5:{lo:'Tìm việc tốt hơn, thủ tục, bảo lãnh gia đình',ai:'Bản thân',path:'Đổi việc tại Đức',muc:'Tìm việc mới, hoặc mở hồ sơ cho người thân',
+    plan:['Lần đầu: hỏi công việc hiện tại và mong muốn thay đổi.','Đổi việc: rà soát hợp đồng, giấy phép, tìm việc mới.','Bảo lãnh người thân: lấy thông tin người thân, lập hồ sơ khách mới nhóm V.','Đặt lịch trao đổi với người thân tại Việt Nam.','Tiếp tục theo kế hoạch nhóm V tương ứng.'],
+    mo:'Anh/chị đã ổn định tại Đức nên nhiều việc sẽ thuận lợi hơn, mình xem cụ thể nhé.',hoi:['Anh/chị muốn đổi việc hay bảo lãnh người thân?','Người thân tại Việt Nam bao nhiêu tuổi, đang làm gì?'],
+    tc:['Để tôi tự lo.','Anh/chị hoàn toàn có thể tự tìm. HA hỗ trợ hồ sơ và người thân tại Việt Nam để anh/chị tiết kiệm thời gian.'],tranh:'Không bỏ qua người thân: đó là một khách hàng mới.'},
+  D6:{lo:'Thời hạn ngắn, cần có chỗ học nghề trước khi hết hạn',ai:'Bản thân (gia đình tại Việt Nam chi trả)',path:'Chuyển diện tại Đức',muc:'Ký dịch vụ hồ sơ, có chỗ học nghề sớm nhất',
+    plan:['Ngay lần đầu: xác nhận ngày hết hạn, chứng chỉ tiếng, ngành muốn học.','Trong 24 giờ: đội HA tại Đức tiếp nhận hồ sơ.','Tuần 1: hoàn thiện CV, thư xin học nghề, lập danh sách nơi đang tuyển.','Hằng tuần: gửi hồ sơ, đi phỏng vấn, làm thử; báo cáo tiến độ cho khách.','Có hợp đồng học nghề: làm ngay thủ tục chuyển giấy phép.'],
+    mo:'Thời gian của em có hạn, mình bắt đầu ngay trong tuần này.',hoi:['Giấy phép của em hết hạn ngày nào?','Em đã gửi hồ sơ đến những nơi nào?'],
+    tc:['Em đang tự gửi hồ sơ.','Em cứ tiếp tục. HA bổ sung danh sách nơi đang tuyển và hoàn thiện hồ sơ để em nhận được nhiều lời mời hơn.'],tranh:'Không để quá một tuần không có cập nhật tiến độ.'},
+  Q1:{lo:'Uy tín, an toàn, tổng chi phí',ai:'Chính phụ huynh',path:'Theo chân dung của con',muc:'Đặt lịch tư vấn có con',
+    plan:['Lần đầu: hỏi tuổi, trình độ của con để xác định chân dung nhóm V.','Gửi hồ sơ năng lực HA và câu chuyện học viên.','Mời tham gia webinar phụ huynh.','Đặt lịch tư vấn có con.','Tiếp tục theo kế hoạch nhóm V của con.'],
+    mo:'Anh/chị tìm hiểu trước cho cháu là rất cần thiết. Em gửi thông tin chi tiết để gia đình cùng tham khảo.',hoi:['Cháu năm nay bao nhiêu tuổi, đã học tiếng chưa?','Anh/chị băn khoăn nhất điều gì?'],
+    tc:['Để tôi về hỏi cháu đã.','Dạ, mình đặt luôn lịch có cả cháu, anh/chị thuận tiện ngày nào ạ?'],tranh:'Không chốt hợp đồng khi chưa gặp học viên.'},
+  Q2:{lo:'Ai hỗ trợ con tại Đức, chi phí, an toàn',ai:'Phụ huynh',path:'Theo chân dung của con',muc:'Chốt bước tiếp theo của con ngay trong buổi',
+    plan:['Đầu buổi: trao đổi với học viên trước, phụ huynh sau.','Trình bày hướng đi của con, chi phí theo từng giai đoạn.','Hỏi riêng phụ huynh về điều băn khoăn nhất.','Tóm tắt các điểm gia đình đã đồng thuận.','Chốt bước tiếp theo: khoá tiếng hoặc nộp hồ sơ.'],
+    mo:'Em trao đổi với bạn trước, sau đó anh/chị có câu hỏi gì em xin giải đáp đầy đủ.',hoi:['Con mong muốn gì, bố mẹ mong muốn gì?','Ai là người chi trả?'],
+    tc:['Gia đình cần bàn thêm.','Dạ, còn điểm nào gia đình chưa thống nhất, em xin giải đáp ngay bây giờ ạ.'],tranh:'Không chỉ tập trung vào học viên mà bỏ qua phụ huynh.'},
+  Q3:{lo:'Thu nhập gửi về, xa gia đình, thời điểm đoàn tụ',ai:'Cùng người đi',path:'Theo chân dung của người đi',muc:'Có sự đồng thuận của cả hai vợ chồng',
+    plan:['Đặt lịch tư vấn có cả hai vợ chồng.','Trình bày thu nhập, chi phí sinh hoạt, khoản gửi về.','Trình bày lộ trình bảo lãnh gia đình khi có căn cứ.','Gửi tài liệu để cả hai cùng xem.','Chốt bước tiếp theo của người đi.'],
+    mo:'Đi làm xa là quyết định của cả gia đình, em mong anh/chị cùng tham gia buổi tư vấn.',hoi:['Anh/chị băn khoăn nhất điều gì khi người nhà đi?','Việc chăm sóc con cái được sắp xếp thế nào?'],
+    tc:['Đi xa lâu quá.','Mình cùng xem lộ trình cụ thể: thời điểm về thăm và thời điểm có thể bảo lãnh gia đình.'],tranh:'Không cam kết thời điểm đoàn tụ khi chưa chắc chắn.'},
+  Q4:{lo:'Thông tin minh bạch, giới thiệu không ảnh hưởng uy tín',ai:'Không ký nhưng ảnh hưởng lớn',path:'Theo chân dung của người thân',muc:'Có liên hệ người đi, được người thân ủng hộ',
+    plan:['Lần đầu: hỏi thông tin người thân tại Việt Nam, xác định chân dung nhóm V.','Gửi thông tin bằng văn bản, chi phí rõ ràng.','Đội HA tại Đức có thể gặp trực tiếp.','Xin liên hệ người đi, gọi trong 24 giờ.','Cập nhật tiến độ cho người thân.'],
+    mo:'Anh/chị đang sống tại Đức nên nắm rõ thực tế. Em gửi thông tin để anh/chị tham khảo và đối chiếu.',hoi:['Người thân của anh/chị bao nhiêu tuổi, đang làm gì?','Anh/chị đang ở thành phố nào?'],
+    tc:['Để tôi tự lo cho cháu.','Dạ, HA có thể hỗ trợ phần hồ sơ tại Việt Nam để anh/chị đỡ vất vả.'],tranh:'Không bỏ qua người thân tại Đức: họ có ảnh hưởng lớn đến quyết định.'},
+  Q5:{lo:'Thưởng minh bạch, người được giới thiệu được chăm sóc tốt',ai:'Không ký',path:'Theo chân dung của người được giới thiệu',muc:'Có liên hệ người đi, duy trì quan hệ lâu dài',
+    plan:['Cảm ơn và ghi nhận người giới thiệu.','Xin liên hệ người đi, gọi trong 24 giờ.','Cập nhật cho người giới thiệu sau buổi tư vấn đầu.','Cập nhật tiếp khi người đi ký hợp đồng hoặc bay.','Chi trả thưởng đúng hạn theo quy chế.'],
+    mo:'Cảm ơn anh/chị đã tin tưởng HA. Em sẽ cập nhật cho anh/chị từng bước.',hoi:['Người anh/chị giới thiệu hiện đang ở đâu, tình hình thế nào?','Có điều gì em cần lưu ý trước khi liên hệ?'],
+    tc:['Tôi ngại làm phiền người quen.','Em sẽ liên hệ nhẹ nhàng, giới thiệu là anh/chị kết nối và không tạo áp lực.'],tranh:'Không quên cập nhật kết quả cho người giới thiệu.'},
+  O1:{lo:'Đầu ra ổn định, thưởng đúng hạn, nắm tiến độ học viên',ai:'Chủ trung tâm',path:'Chăm sóc đối tác định kỳ',muc:'Học viên được gửi đều mỗi khoá',
+    plan:['Hằng tuần: gửi bảng đơn đang mở.','Sau mỗi vòng phỏng vấn: thông báo kết quả học viên.','Hằng tháng: gọi chủ trung tâm, nắm khó khăn.','Hằng quý: gặp trực tiếp, đánh giá số học viên và tỷ lệ đỗ.','Chi trả thưởng đúng hạn.'],
+    mo:'Tuần này HA có đơn mới phù hợp với học viên của trung tâm.',hoi:['Khoá này có bao nhiêu học viên sắp đạt B1?','Trung tâm đang gặp khó khăn gì khi gửi hồ sơ?'],
+    tc:['Mức thưởng thấp.','Mình cùng xem lại cách tính thưởng và tỷ lệ đỗ. Đầu ra ổn định giúp trung tâm tuyển sinh thuận lợi hơn.'],tranh:'Không liên hệ trực tiếp học viên của trung tâm khi chưa thông báo.'},
+  O2:{lo:'Đơn có thật không, lợi ích khi hợp tác',ai:'Chủ trung tâm, hiệu trưởng',path:'Mời hợp tác',muc:'Ký hợp đồng cộng tác, nhận hồ sơ đầu tiên',
+    plan:['Lần đầu: gửi giới thiệu HA và bảng đơn đang mở.','Trong 1 tuần: đặt lịch gặp chủ trung tâm.','Buổi gặp: trình bày quy chế, cách tính thưởng, quy trình hồ sơ.','Gửi hợp đồng cộng tác mẫu.','Chốt: nhận hồ sơ đầu tiên, phản hồi kết quả nhanh để tạo niềm tin.'],
+    mo:'HA đang có đơn cần học viên đúng ngành trung tâm đang đào tạo.',hoi:['Mỗi khoá trung tâm có bao nhiêu học viên muốn sang Đức?','Trung tâm đang hợp tác với đơn vị nào?'],
+    tc:['Chúng tôi đang hợp tác với đơn vị khác.','Trung tâm có thể gửi thử một vài hồ sơ để so sánh. Có thêm một đầu ra là thêm lựa chọn cho học viên.'],tranh:'Không nhận xét tiêu cực về đơn vị trung tâm đang hợp tác.'}
+};
+const CONTACT = {
+  Q1:'Đang trao đổi với phụ huynh: chưa chốt hợp đồng, mục tiêu là đặt lịch có học viên.',
+  Q2:'Có cả phụ huynh và học viên: hỏi riêng phụ huynh, kết thúc bằng chốt tóm tắt.',
+  Q3:'Đang trao đổi với vợ hoặc chồng: tập trung vào thu nhập và kế hoạch bảo lãnh.',
+  Q4:'Người thân tại Đức: cung cấp thông tin bằng văn bản, xin liên hệ người đi.',
+  Q5:'Người giới thiệu: ghi nhận vào hệ thống CRM, xin liên hệ người đi.'
+};
+const SOURCE = {
+  S9:'Đối tác do HA chủ động tiếp cận: gửi giới thiệu và bảng đơn, đặt lịch gặp chủ trung tâm.',
+  S1:'Khách được giới thiệu: nhắc tên người giới thiệu, chăm sóc chu đáo, cập nhật kết quả cho họ.',
+  S2:'Khách từ mạng xã hội: phản hồi trong 1 giờ, xin số Zalo để gọi, không báo giá trọn gói qua tin nhắn.',
+  S3:'Khách từ bình luận, livestream: trả lời ngắn công khai và chủ động nhắn riêng.',
+  S4:'Khách gọi trực tiếp: tư vấn ngay, đặt lịch có người quyết định.',
+  S5:'Khách từ form, QR: gọi xác nhận trong ngày, xác minh chứng chỉ, hỏi nhu cầu và điều kiện trước khi đối chiếu đơn.',
+  S6:'Khách từ hội thảo, webinar: gọi lại trong 24 giờ, nhắc lại câu hỏi khách đã đặt.',
+  S7:'Khách do trung tâm chuyển: phối hợp với trung tâm, không làm việc vượt qua trung tâm.',
+  S8:'Khách từ cộng đồng tại Đức: chuyển đội HA tại Đức, xác nhận ngày hết hạn cư trú.'
+};
+const DISC = {
+  D:'Khách quyết đoán: trình bày kết quả, chi phí; dùng chốt lựa chọn.',
+  I:'Khách cởi mở: chia sẻ câu chuyện học viên đã sang Đức.',
+  S:'Khách thận trọng: không thúc ép, chốt từng bước nhỏ.',
+  C:'Khách kỹ tính: cung cấp tài liệu bằng văn bản, dùng chốt tóm tắt.'
+};
+const PLIST = {
+  vn:[['V1','V1 · Lớp 10, 11 tìm hiểu sớm'],['V2','V2 · Lớp 12 chưa học tiếng'],['V3','V3 · Đang học A2, B1'],['V4','V4 · Có B1, B2, hồ sơ đủ'],['V4a','V4a · B1 chưa đủ 4 kỹ năng'],['V4b','V4b · B1, nghe nói còn yếu'],['V5','V5 · Sinh viên cao đẳng, đại học'],['V6','V6 · Tốt nghiệp, làm trái ngành'],['V7','V7 · Người đi làm có tay nghề'],['V8','V8 · Trên 30 tuổi, có gia đình'],['V9','V9 · Từng trượt ở đơn vị khác'],['V10','V10 · Từng làm việc tại Nhật, Hàn, Đài'],['V11','V11 · Không đủ điều kiện đại học']],
+  de:[['D1','D1 · Đang học tiếng'],['D2','D2 · Học dự bị, đại học'],['D3','D3 · Au pair, tình nguyện viên'],['D4','D4 · Đang học nghề, muốn đổi'],['D5','D5 · Đang đi làm, muốn đổi việc'],['D6','D6 · Diện §17, tìm chỗ học nghề'],['D7','D7 · Trượt kỳ dự bị'],['D8','D8 · Bị chấm dứt hợp đồng học nghề'],['D9','D9 · Trượt kỳ thi nghề'],['D10','D10 · Khó khăn đặc thù']],
+  doitac:[['O1','O1 · Trung tâm đang hợp tác'],['O2','O2 · Trung tâm, trường chưa hợp tác']]
+};
+PERSONA.O1 = 'Chăm sóc đối tác định kỳ: gửi bảng đơn hằng tuần, báo kết quả học viên, gặp chủ trung tâm hằng quý.';
+PERSONA.O2 = 'Mời hợp tác: gửi giới thiệu và bảng đơn, hẹn gặp chủ trung tâm, gửi hợp đồng cộng tác mẫu.';
+const $ = id => document.getElementById(id);
+const LSTEP={'3.2':'#ky-nang','3.1':'#b3'};
+function linkify(s){
+  return s
+    .replace(/([Bb]ước) (\d)\.(\d)/g,(m,a,b,c)=>`<a class="xref" href="${LSTEP[b+'.'+c]||'#b'+b}">${a} ${b}.${c}</a>`)
+    .replace(/([Bb]ước) (\d)(?![.\d])/g,(m,a,b)=>`<a class="xref" href="#b${b}">${a} ${b}</a>`)
+    .replace(/\b(V\d{1,2}[ab]?|D\d{1,2}|Q\d|O\d)\b/g,(m,c)=>`<a class="xref" href="#b2" data-open="${c}">${c}</a>`)
+    .replace(/(Ausbildung|§17|§18|Buhman|A1–A2 cấp tốc|[Cc]huyển diện tại Đức|[Đđ]ổi nơi học tại Đức|[Đđ]ổi việc tại Đức|[Hh]ồ sơ tổng)/g,(m)=>{
+      const k=m.toLowerCase(); const id=k.includes('ausbildung')?'dir-ausbildung':k==='§17'?'dir-17':k==='§18'?'dir-18':k==='buhman'?'dir-buhman':k.includes('a1')?'dir-a1a2':k.includes('chuyển diện')?'dir-chuyendien':k.includes('hồ sơ tổng')?'dir-tong':'dir-doinoi';
+      return `<a class="xref" href="#${id}">${m}</a>`;});
+}
+function showPlan(btn){
+  const k = btn.dataset.k, p = PLANS[k]; if(!p) return;
+  const title = btn.textContent.replace(k,'').trim();
+  document.querySelectorAll('.pk').forEach(b=>b.classList.toggle('on', b===btn));
+  const canScore = true;
+  const box = $('plan');
+  box.innerHTML =
+    `<div class="plan-h"><span class="code">${k}</span><b>${title}</b><button type="button" id="planClose">Đóng</button></div>`+
+    `<div class="facts"><div><span>Mối quan tâm chính</span>${p.lo}</div><div><span>Người quyết định</span>${p.ai}</div><div><span>Hướng đi</span>${linkify(p.path)}</div><div><span>Mục tiêu chốt</span>${p.muc}</div></div>`+
+    `<h5>Kế hoạch tư vấn</h5><ol>${p.plan.map(s=>`<li>${linkify(s)}</li>`).join('')}</ol>`+
+    `<h5>Mở đầu cuộc trao đổi</h5><div class="say">"${p.mo}"</div>`+
+    `<h5>Câu hỏi khai thác</h5><ul>${p.hoi.map(s=>`<li>"${s}"</li>`).join('')}</ul>`+
+    `<h5>Từ chối thường gặp và cách xử lý</h5><div class="say"><b>"${p.tc[0]}"</b> ${p.tc[1]}</div>`+
+    `<h5>Lưu ý</h5><p>${linkify(p.tranh)}</p>`+
+    (canScore?`<button type="button" class="go" id="planScore">Đánh giá khách hàng này</button>`:'');
+  box.hidden = false;
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  $('planClose').onclick = ()=>{box.hidden=true;btn.classList.remove('on');btn.focus();};
+  if(canScore) $('planScore').onclick = ()=>{
+    const g = k[0];
+    if(g==='Q'){ $('seg').value='q'; build(); $('contact').value=k; }
+    else { $('seg').value = g==='V'?'vn':(g==='D'?'de':'doitac'); build(); $('persona').value=k; }
+    calc();
+    $('b5').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+const SRCLIST = {
+  all:[['S1','Được giới thiệu'],['S2','Facebook, TikTok (tin nhắn)'],['S3','Bình luận, livestream'],['S4','Hotline, Zalo trực tiếp'],['S5','Form, mã QR'],['S6','Hội thảo, webinar, sự kiện tại trường'],['S7','Trung tâm đối tác chuyển sang'],['S8','Cộng đồng người Việt tại Đức'],['S9','HA chủ động tiếp cận']],
+  vn:['S1','S2','S3','S4','S5','S6','S7'],
+  de:['S1','S2','S3','S4','S5','S8'],
+  q:['S1','S2','S3','S4','S5','S6','S7','S8'],
+  doitac:['S1','S4','S6','S9']
+};
+function caseKey(){
+  const seg=$('seg').value;
+  if(seg==='doitac') return 'doitac';
+  if(seg==='de') return 'de';
+  if(seg==='q') return ($('persona').value||'')[0]==='D' ? 'de' : 'vn';
+  return 'vn';
+}
+function fillPersona(){
+  const seg = $('seg').value, sel = $('persona');
+  const groups = seg==='q' ? [['Người đi đang ở Việt Nam',PLIST.vn],['Người đi đang ở Đức',PLIST.de]] : [[null,PLIST[seg]]];
+  sel.innerHTML = '<option value="">Chưa xác định</option>' + groups.map(([g,list])=>{
+    const o = list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+    return g ? `<optgroup label="${g}">${o}</optgroup>` : o;
+  }).join('');
+  $('personaLbl').textContent = seg==='q' ? 'Chân dung của người sẽ đi' : (seg==='doitac' ? 'Loại đối tác' : 'Chân dung khách hàng');
+}
+function fillSource(){
+  const keep=$('src').value, ids=SRCLIST[$('seg').value];
+  $('src').innerHTML='<option value="">Chưa xác định</option>'+SRCLIST.all.filter(([k])=>ids.includes(k)).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+  if(ids.includes(keep)) $('src').value=keep;
+}
+let builtFor=null;
+function buildCriteria(){
+  const ck=caseKey(); if(builtFor===ck) return; builtFor=ck;
+  const s=SETS[ck];
+  $('criteria').innerHTML = s.crit.map((c,i)=>
+    `<div class="field"><label for="c${i}">${c[0]}</label><span class="hint">${c[1]}</span><select id="c${i}">`+
+    c[2].map((t,v)=>`<option value="${v}">${v} · ${t}</option>`).join('')+`</select></div>`).join('');
+  s.crit.forEach((_,i)=>$('c'+i).addEventListener('change',calc));
+}
+function syncFields(){
+  const seg=$('seg').value, ck=caseKey();
+  $('contactBox').style.display = seg==='q' ? '' : 'none';
+  $('tBlock').style.display = ck==='doitac' ? 'none' : '';
+  $('visaRow').style.display = ck==='de' ? '' : 'none';
+  if(ck!=='de') $('visa').value='';
+  if(ck==='doitac') $('cert').value='';
+}
+function build(){
+  builtFor=null; fillPersona(); fillSource(); syncFields(); buildCriteria(); calc();
+}
+function calc(){
+  syncFields(); buildCriteria();
+  const seg = $('seg').value, ck = caseKey(), s = SETS[ck];
+  const vals = s.crit.map((_,i)=>Number($('c'+i).value));
+  const sum = vals.reduce((a,b)=>a+b,0);
+  const minI = vals.indexOf(Math.min(...vals));
+  $('sc').textContent = sum; $('mx').textContent = s.max;
+  $('br').style.width = (sum/s.max*100)+'%';
+  let lvl, cls, todo;
+  if(sum>=s.hot){lvl='Khách hàng loại A';cls='hot';todo=['Liên hệ lại trong ngày, đặt lịch ký hợp đồng.'];}
+  else if(sum>=s.warm){lvl='Khách hàng loại B';cls='warm';todo=['Liên hệ lại trong 2 ngày, đặt lịch tư vấn có người quyết định.'];}
+  else {lvl='Khách hàng loại C';cls='cold';todo=['Không thúc ép. Đưa vào danh sách chăm sóc định kỳ, liên hệ lại sau 30 ngày.'];}
+  todo.push('Ưu tiên cải thiện tiêu chí: '+s.crit[minI][0].toLowerCase()+' ('+vals[minI]+' điểm).');
+  const p = $('persona').value; if(p && PERSONA[p]) todo.unshift(PERSONA[p]);
+  if(seg==='q') todo.push(CONTACT[$('contact').value]);
+  const ALERT_CERT = {short:'Chứng chỉ còn dưới 6 tháng hiệu lực: ưu tiên đơn hoặc nơi nhận có lịch phỏng vấn sớm, đối chiếu yêu cầu thời hạn chứng chỉ.',
+                      exp:'Chứng chỉ đã hết hiệu lực: tư vấn ôn và thi lại trước khi nộp hồ sơ.'};
+  const ALERT_VISA = {mid:'Giấy phép cư trú còn 3 đến 6 tháng: lập kế hoạch ngược từ ngày hết hạn, chuyển đội HA tại Đức trong tuần.',
+                      short:'Giấy phép cư trú còn 1 đến 3 tháng: xử lý gấp, chuyển đội HA tại Đức trong 24 giờ.',
+                      urgent:'Giấy phép cư trú còn dưới 1 tháng: xử lý khẩn, báo quản lý và đội HA tại Đức ngay trong ngày.'};
+  const ce=$('cert').value, vi=$('visa').value;
+  if(ck==='de' && ALERT_VISA[vi]) todo.unshift('<b>Ưu tiên:</b> '+ALERT_VISA[vi]);
+  if(ck!=='doitac' && ALERT_CERT[ce]) todo.unshift('<b>Ưu tiên:</b> '+ALERT_CERT[ce]);
+  if(ck==='de' && !vi) todo.push('Chưa xác nhận thời hạn visa, giấy phép cư trú: hỏi ngay trong lần trao đổi tới.');
+  const sr = $('src').value; if(sr) todo.push(SOURCE[sr]);
+  const d = $('disc').value; if(d) todo.push(DISC[d]);
+  const v = $('vd'); v.textContent = lvl; v.className = 'verdict '+cls;
+  $('todo').innerHTML = todo.map(t=>`<li>${linkify(t)}</li>`).join('');
+}
+document.querySelectorAll('.pk').forEach(b=>b.addEventListener('click',()=>showPlan(b)));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.xref'); if(!a) return;
+  if(a.dataset.open){ e.preventDefault(); const b=document.querySelector('.pk[data-k="'+a.dataset.open+'"]'); if(b) showPlan(b); return; }
+  const t=document.querySelector(a.getAttribute('href')); if(!t) return;
+  e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'',a.getAttribute('href'));
+  const box=t.matches('section')?t.querySelector('.step-h')||t:t; box.classList.add('flash'); setTimeout(()=>box.classList.remove('flash'),1600);
+});
+const QZQ = [
+ {q:'Tin nhắn đầu tiên của khách',ch:'tin nhắn',o:[
+   ['S','Lịch sự, rụt rè: "Bên mình có hỗ trợ ... không ạ?"'],
+   ['D','Ngắn, hỏi thẳng: "Giá bao nhiêu?", "Bao lâu thì đi được?"'],
+   ['C','Nhiều câu hỏi chi tiết, có khi đánh số 1, 2, 3'],
+   ['I','Dài, nhiều biểu tượng cảm xúc, kể chuyện bản thân hoặc bạn bè']]},
+ {q:'Tốc độ phản hồi',ch:'tin nhắn',o:[
+   ['I','Trả lời nhanh nhưng hay chuyển sang chuyện khác'],
+   ['C','Trả lời chậm vì đọc kỹ, đôi khi hỏi lại để xác nhận'],
+   ['D','Trả lời ngay, muốn có kết quả nhanh'],
+   ['S','Trả lời chậm, thường sau khi hỏi ý gia đình']]},
+ {q:'Điều khách hỏi nhiều nhất',ch:'mọi kênh',o:[
+   ['D','Tổng chi phí, thời gian, kết quả cuối cùng'],
+   ['S','An toàn, ai hỗ trợ, gia đình có yên tâm không'],
+   ['I','Trải nghiệm học viên, cuộc sống bên Đức'],
+   ['C','Hợp đồng, căn cứ, từng khoản phí, tỷ lệ đỗ']]},
+ {q:'Khi nghe tư vấn',ch:'gọi, gặp',o:[
+   ['C','Ghi chép, hỏi lại từng chi tiết'],
+   ['I','Nói nhiều, hào hứng, hay kể chuyện'],
+   ['S','Chủ yếu lắng nghe, gật đầu, ít hỏi'],
+   ['D','Hay ngắt lời, muốn đi thẳng vào vấn đề']]},
+ {q:'Khi nhận báo giá',ch:'mọi kênh',o:[
+   ['S','"Để tôi về bàn với gia đình đã"'],
+   ['C','Xin bảng chi tiết từng khoản, hỏi có phát sinh không'],
+   ['D','Hỏi ngay có phương án nhanh hơn, tiết kiệm hơn không'],
+   ['I','Hỏi có ưu đãi không, bạn bè đi cùng có được giảm không']]},
+ {q:'Khi được gửi tài liệu',ch:'mọi kênh',o:[
+   ['I','Thích xem video, hình ảnh hơn đọc văn bản'],
+   ['D','Chỉ đọc phần tóm tắt, hỏi lại các điểm chính'],
+   ['C','Đọc hết, quay lại hỏi những chỗ chưa rõ'],
+   ['S','Chuyển cho người nhà cùng xem']]},
+ {q:'Cách khách ra quyết định',ch:'mọi kênh',o:[
+   ['C','Cần so sánh nhiều phương án và có đủ căn cứ'],
+   ['D','Quyết nhanh khi thấy hợp lý'],
+   ['S','Cần thời gian và sự đồng thuận của người thân'],
+   ['I','Quyết theo cảm hứng, cũng dễ đổi ý']]},
+ {q:'Điều khiến khách không thoải mái',ch:'mọi kênh',o:[
+   ['D','Nói dài, vòng vo, chậm trễ'],
+   ['I','Không khí khô khan, quá nhiều số liệu'],
+   ['C','Thông tin không nhất quán, hứa bằng lời'],
+   ['S','Bị thúc ép, hạn chót gấp']]}
+];
+const QZG = {
+ D:{n:'Quyết đoán',c:'var(--hot)',mo:'Nói ngay kết quả và mốc thời gian, sau đó mới đi vào chi tiết.',tv:'Ngắn gọn, đúng trọng tâm, đưa 2 phương án để khách chọn.',chot:'Chốt lựa chọn hoặc chốt giả định.',tr:'Vòng vo, kể chuyện dài, do dự khi trả lời.'},
+ I:{n:'Cởi mở',c:'var(--gold)',mo:'Bắt chuyện thân thiện, hỏi về dự định và sở thích của khách.',tv:'Kể câu chuyện học viên, gửi hình ảnh, video, mời vào cộng đồng.',chot:'Chốt khi khách đang hào hứng, kèm ngày cụ thể; liên hệ lại sớm.',tr:'Bảng số liệu dày đặc, để quá lâu mới liên hệ lại.'},
+ S:{n:'Thận trọng',c:'var(--cold)',mo:'Tạo cảm giác an tâm, hỏi thăm về gia đình và mong muốn của khách.',tv:'Kiên nhẫn, nói rõ ai đồng hành tại Đức, mời người thân cùng nghe.',chot:'Chốt tóm tắt, chốt từng bước nhỏ.',tr:'Thúc ép, đưa hạn chót gấp, thay đổi thông tin đột ngột.'},
+ C:{n:'Kỹ tính',c:'var(--ink-2)',mo:'Gửi trước tài liệu bằng văn bản, mời khách đặt câu hỏi.',tv:'Trả lời bằng số liệu và văn bản, câu nào chưa chắc thì hẹn trả lời sau.',chot:'Chốt tóm tắt, kèm bảng so sánh các phương án.',tr:'Hứa bằng lời, trả lời chung chung, số liệu sai.'}
+};
+const QZORDER=['D','I','S','C'];
+(function renderQuiz(){
+  $('qzList').innerHTML = QZQ.map((x,i)=>`<div class="qz-q"><fieldset><legend>${i+1}. ${x.q}<span class="ch">${x.ch}</span></legend><div class="qz-opts">`+
+    x.o.map(([g,t],j)=>`<label><input type="radio" name="qz${i}" value="${g}">${t}</label>`).join('')+
+    `</div><button type="button" class="qz-skip" data-i="${i}">Bỏ chọn câu này</button></fieldset></div>`).join('');
+  $('qzList').addEventListener('change',quiz);
+  $('qzList').addEventListener('click',e=>{const b=e.target.closest('.qz-skip'); if(!b) return; document.querySelectorAll('input[name=qz'+b.dataset.i+']').forEach(r=>r.checked=false); quiz();});
+  $('qzReset').onclick=()=>{document.querySelectorAll('#qzList input').forEach(r=>r.checked=false); quiz();};
+})();
+function quiz(){
+  const sc={D:0,I:0,S:0,C:0}; let n=0;
+  QZQ.forEach((_,i)=>{const r=document.querySelector('input[name=qz'+i+']:checked'); if(r){sc[r.value]++; n++;}});
+  $('qzN').textContent=n;
+  const max=Math.max(...Object.values(sc));
+  const rank=QZORDER.slice().sort((a,b)=>sc[b]-sc[a]);
+  $('qzBars').innerHTML=QZORDER.map(g=>`<div class="qz-bar${n&&sc[g]===max?' top':''}"><span>${g} · ${QZG[g].n}</span><span class="tr"><i style="width:${n?sc[g]/8*100:0}%;background:${QZG[g].c}"></i></span><span>${sc[g]}</span></div>`).join('');
+  const out=$('qzOut');
+  if(n<4){ out.className='qz-out muted'; out.innerHTML=n?`Đã có ${n} dấu hiệu. Cần ít nhất 4 dấu hiệu để có kết quả đáng tin cậy.`:'Chọn ít nhất 4 dấu hiệu để có kết quả đáng tin cậy.'; return; }
+  const top=rank.filter(g=>sc[g]===max);
+  out.className='qz-out';
+  if(top.length>1){
+    out.innerHTML=`<b>Chưa rõ nhóm nổi trội</b><br>Các nhóm ${top.map(g=>g+' · '+QZG[g].n).join(' và ')} đang ngang nhau. Tiếp tục quan sát thêm ở lần trao đổi sau, nhất là cách khách ra quyết định và phản ứng khi nhận báo giá.`;
+    return;
+  }
+  const g=top[0], s2=rank[1], G=QZG[g];
+  const conf = n>=6 && sc[g]>=Math.ceil(n/2) ? 'Độ tin cậy cao' : 'Độ tin cậy trung bình, nên xác nhận lại khi gặp trực tiếp';
+  const mix = sc[s2]>=2 && sc[g]-sc[s2]<=1 ? `<br>Khách có thêm nét của nhóm <b>${s2} · ${QZG[s2].n}</b>: kết hợp cách tư vấn của cả hai nhóm.` : '';
+  out.innerHTML=`Nhóm dự đoán: <b>${g} · ${G.n}</b><br><span class="muted">${conf}.</span>${mix}
+    <ul><li><b>Mở đầu:</b> ${G.mo}</li><li><b>Tư vấn:</b> ${G.tv}</li><li><b>Chốt:</b> ${G.chot}</li><li><b>Tránh:</b> ${G.tr}</li></ul>
+    <button type="button" id="qzSee">Xem chi tiết nhóm</button><button type="button" id="qzUse">Đưa vào công cụ chấm điểm</button>`;
+  $('qzSee').onclick=()=>{const c=$('g-'+g); c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1600);};
+  $('qzUse').onclick=()=>{ $('disc').value=g; calc(); $('b5').scrollIntoView({behavior:'smooth',block:'start'}); };
+}
+quiz();
+$('seg').addEventListener('change',build);
+['disc','persona','contact','src','cert','visa'].forEach(id=>$(id).addEventListener('change',calc));
+build();
+// E-book sidebar
+(function(){
+  const toc=$('toc'), links=[...toc.querySelectorAll('nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  $('tocOpen').onclick=()=>{toc.classList.add('open');links[0].focus();};
+  $('tocClose').onclick=()=>{toc.classList.remove('open');$('tocOpen').focus();};
+  links.forEach(a=>a.addEventListener('click',()=>toc.classList.remove('open')));
+  toc.querySelectorAll('.tg').forEach(t=>t.addEventListener('click',()=>{const g=t.closest('.grp'); const o=g.classList.toggle('open'); t.setAttribute('aria-expanded',o);}));
+  function mark(){
+    const y=window.scrollY+120; let cur=secs[0];
+    secs.forEach(s=>{ if(s.getBoundingClientRect().top+window.scrollY<=y) cur=s; });
+    links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+cur.id));
+    toc.querySelectorAll('.grp.has').forEach(g=>{ g.querySelector('.row a').classList.toggle('pon',!!g.querySelector('.subs a.on')); if(g.querySelector('a.on') && !g.classList.contains('open')){ g.classList.add('open'); g.querySelector('.tg').setAttribute('aria-expanded','true'); } });
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    $('prog').style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+
+// "Vì sao" popups for time standards
+(function(){
+  const pop = document.createElement('div'); pop.className='whypop'; pop.setAttribute('role','tooltip'); pop.hidden=true; document.body.appendChild(pop);
+  let cur=null;
+  function show(el){
+    cur=el; pop.innerHTML='<b>Vì sao?</b>'+el.dataset.why; pop.hidden=false;
+    const r=el.getBoundingClientRect(), w=pop.offsetWidth, ph=pop.offsetHeight;
+    let left=Math.min(Math.max(12,r.left),window.innerWidth-w-12);
+    let top=r.bottom+8; if(top+ph>window.innerHeight-8 && r.top-ph-8>0) top=r.top-ph-8;
+    pop.style.left=(left+window.scrollX)+'px'; pop.style.top=(top+window.scrollY)+'px';
+  }
+  function hide(){ pop.hidden=true; cur=null; }
+  document.querySelectorAll('.why').forEach(el=>{
+    el.addEventListener('mouseenter',()=>show(el)); el.addEventListener('mouseleave',hide);
+    el.addEventListener('focus',()=>show(el)); el.addEventListener('blur',hide);
+    el.addEventListener('click',e=>{ e.stopPropagation(); cur===el?hide():show(el); });
+  });
+  document.addEventListener('click',hide); window.addEventListener('scroll',()=>{ if(cur) show(cur); },{passive:true});
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') hide(); });
+})();
+
+// ===== Comments =====
+const CMT_CFG = {
+  url: '',            // Supabase Project URL, ví dụ https://abcd.supabase.co
+  key: '',            // Supabase publishable key (sb_publishable_...) hoặc anon key (eyJ...)
+  page: 'quy-trinh-tu-van-chot-sale'
+};
+(function(){
+  const remote = !!(CMT_CFG.url && CMT_CFG.key);
+  const LS = 'ha-cmt-' + CMT_CFG.page;
+  let items = [], filter = 'open', active = null, pop = null, mode = false;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast = (m) => { const t = $('cmtToast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2600); };
+  const getName = () => { try { return localStorage.getItem('ha-cmt-name') || ''; } catch(e) { return ''; } };
+  const setName = (n) => { try { localStorage.setItem('ha-cmt-name', n); } catch(e) {} };
+
+  // ---- storage ----
+  const H = () => Object.assign({ apikey: CMT_CFG.key, 'Content-Type': 'application/json' }, CMT_CFG.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + CMT_CFG.key } : {});
+  async function load(){
+    if(remote){
+      const r = await fetch(`${CMT_CFG.url}/rest/v1/comments?page=eq.${encodeURIComponent(CMT_CFG.page)}&order=created_at.asc`, { headers: H() });
+      if(!r.ok) throw new Error('Không tải được bình luận (' + r.status + ')');
+      items = await r.json();
+    } else {
+      try { items = JSON.parse(localStorage.getItem(LS) || '[]'); } catch(e) { items = []; }
+    }
+  }
+  async function add(row){
+    row.page = CMT_CFG.page;
+    if(remote){
+      const r = await fetch(`${CMT_CFG.url}/rest/v1/comments`, { method: 'POST', headers: { ...H(), Prefer: 'return=representation' }, body: JSON.stringify(row) });
+      if(!r.ok) throw new Error('Không lưu được bình luận (' + r.status + ')');
+      items.push((await r.json())[0]);
+    } else {
+      row.id = 'l' + Date.now() + Math.random().toString(16).slice(2, 6); row.created_at = new Date().toISOString(); row.resolved = false;
+      items.push(row); try { localStorage.setItem(LS, JSON.stringify(items)); } catch(e) {}
+    }
+  }
+  async function setResolved(id, v){
+    if(remote){
+      const r = await fetch(`${CMT_CFG.url}/rest/v1/comments?id=eq.${id}`, { method: 'PATCH', headers: H(), body: JSON.stringify({ resolved: v }) });
+      if(!r.ok) throw new Error('Không cập nhật được (' + r.status + ')');
+    }
+    const it = items.find(x => x.id === id); if(it) it.resolved = v;
+    if(!remote){ try { localStorage.setItem(LS, JSON.stringify(items)); } catch(e) {} }
+  }
+
+  // ---- text positions ----
+  const okNode = n => !n.parentElement.closest('svg,script,style,button,select,option,.cmt-pop,#plan,.calc,.qz');
+  function textNodes(root){
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => okNode(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const out = []; let n; while((n = w.nextNode())) out.push(n); return out;
+  }
+  function fullText(nodes){ return nodes.map(n => n.data).join(''); }
+  function offsetOf(nodes, node, off){
+    let s = 0; for(const n of nodes){ if(n === node) return s + off; s += n.data.length; } return -1;
+  }
+  function wrap(root, start, end, id){
+    const nodes = textNodes(root); let pos = 0;
+    for(const n of nodes){
+      const a = pos, b = pos + n.data.length; pos = b;
+      if(b <= start || a >= end) continue;
+      const s = Math.max(start, a) - a, e = Math.min(end, b) - a;
+      let t = n; if(s > 0) t = t.splitText(s);
+      if(e - s < t.data.length) t.splitText(e - s);
+      const m = document.createElement('mark'); m.className = 'cmt-hl'; m.dataset.id = id;
+      t.parentNode.insertBefore(m, t); m.appendChild(t);
+    }
+  }
+  function clearMarks(){
+    document.querySelectorAll('mark.cmt-hl').forEach(m => { const p = m.parentNode; while(m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+  }
+  function paint(){
+    clearMarks();
+    items.filter(c => !c.parent_id && !c.resolved && c.quote).forEach(c => {
+      const root = document.getElementById(c.section) || document.querySelector('main');
+      const nodes = textNodes(root), txt = fullText(nodes);
+      let i = c.prefix ? txt.indexOf(c.prefix + c.quote) : -1;
+      if(i >= 0) i += c.prefix.length; else i = txt.indexOf(c.quote);
+      if(i >= 0) wrap(root, i, i + c.quote.length, c.id);
+    });
+  }
+
+  // ---- panel ----
+  const secTitle = id => { const s = document.getElementById(id); const h2 = s && s.querySelector('h2'); const n = s && s.querySelector('.step-h .n'); return s ? ((n ? n.textContent + ' · ' : '') + (h2 ? h2.textContent : (s.querySelector('h3') || {}).textContent || id)) : 'Tài liệu'; };
+  const fmt = d => { const x = new Date(d); return x.toLocaleDateString('vi-VN') + ' ' + x.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); };
+  function render(){
+    const roots = items.filter(c => !c.parent_id);
+    $('cmtCount').textContent = roots.filter(c => !c.resolved).length;
+    const list = roots.filter(c => filter === 'all' || (filter === 'done' ? c.resolved : !c.resolved)).reverse();
+    $('cmtModeInfo').className = 'cmt-mode' + (remote ? '' : ' local');
+    $('cmtModeInfo').textContent = remote ? 'Bình luận được lưu chung, mọi người có link đều xem được.' : 'Chưa kết nối máy chủ: bình luận chỉ lưu trên trình duyệt này.';
+    $('cmtList').innerHTML = list.length ? list.map(c => {
+      const reps = items.filter(r => r.parent_id === c.id);
+      return `<div class="cmt-th${c.resolved ? ' done' : ''}${active === c.id ? ' act' : ''}" data-id="${esc(c.id)}">
+        <div class="sec" data-go="${esc(c.id)}">${esc(secTitle(c.section))}</div>
+        ${c.quote ? `<div class="q">"${esc(c.quote)}"</div>` : ''}
+        ${[c, ...reps].map(x => `<div class="cmt-c"><span class="who">${esc(x.author)}</span><span class="when">${esc(fmt(x.created_at))}</span><div class="body">${esc(x.body)}</div></div>`).join('')}
+        <div class="acts"><button type="button" data-rep="${esc(c.id)}">Trả lời</button><button type="button" data-res="${esc(c.id)}">${c.resolved ? 'Mở lại' : 'Đã xử lý'}</button></div>
+        <div class="reply"><textarea placeholder="Nội dung trả lời"></textarea><div class="cmt-btns"><button type="button" class="pri" data-send="${esc(c.id)}">Gửi</button></div></div>
+      </div>`;
+    }).join('') : `<div class="cmt-empty">${filter === 'done' ? 'Chưa có bình luận nào được xử lý.' : 'Chưa có bình luận. Bấm "Bình luận" rồi bôi đen đoạn chữ để góp ý.'}</div>`;
+  }
+  function openPanel(id){
+    if(id){ active = id; const c = items.find(x => x.id === id); if(c) filter = c.resolved ? 'done' : 'open'; syncTabs(); }
+    render(); $('cmtPanel').classList.add('open');
+    document.querySelectorAll('mark.cmt-hl').forEach(m => m.classList.toggle('act', m.dataset.id === active));
+    if(id){ const el = $('cmtList').querySelector(`[data-id="${CSS.escape(id)}"]`); if(el) el.scrollIntoView({ block: 'nearest' }); }
+  }
+  function syncTabs(){ document.querySelectorAll('.cmt-tabs button').forEach(b => b.classList.toggle('on', b.dataset.f === filter)); }
+  async function refresh(){ try { await load(); paint(); render(); } catch(e) { toast(e.message); } }
+
+  // ---- selection popover ----
+  function closePop(){ if(pop){ pop.remove(); pop = null; } }
+  function askName(){ const n = getName(); return n ? '' : '<input type="text" id="cmtName" placeholder="Họ tên của bạn" maxlength="80">'; }
+  function showPop(range, sec, quote, prefix, suffix){
+    closePop();
+    const r = range.getBoundingClientRect();
+    pop = document.createElement('div'); pop.className = 'cmt-pop';
+    pop.innerHTML = `<div class="q">"${esc(quote.length > 160 ? quote.slice(0, 160) + '…' : quote)}"</div>${askName()}<textarea id="cmtBody" placeholder="Góp ý của bạn" maxlength="2000"></textarea><div class="cmt-btns"><button type="button" id="cmtCancel">Huỷ</button><button type="button" class="pri" id="cmtSave">Lưu bình luận</button></div>`;
+    document.body.appendChild(pop);
+    const w = pop.offsetWidth; let left = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
+    pop.style.left = (left + window.scrollX) + 'px'; pop.style.top = (r.bottom + 8 + window.scrollY) + 'px';
+    (pop.querySelector('#cmtName') || pop.querySelector('#cmtBody')).focus();
+    pop.querySelector('#cmtCancel').onclick = closePop;
+    pop.querySelector('#cmtSave').onclick = async () => {
+      const nm = pop.querySelector('#cmtName'); if(nm){ if(!nm.value.trim()){ nm.focus(); toast('Vui lòng nhập họ tên.'); return; } setName(nm.value.trim()); }
+      const body = pop.querySelector('#cmtBody').value.trim(); if(!body){ toast('Vui lòng nhập nội dung góp ý.'); return; }
+      const btn = pop.querySelector('#cmtSave'); btn.disabled = true;
+      try { await add({ section: sec, quote, prefix, suffix, author: getName(), body, parent_id: null }); closePop(); window.getSelection().removeAllRanges(); paint(); render(); toast('Đã lưu bình luận.'); }
+      catch(e){ btn.disabled = false; toast(e.message); }
+    };
+  }
+  function onSelect(){
+    if(!mode) return;
+    const sel = window.getSelection(); if(!sel || sel.isCollapsed) return;
+    const range = sel.getRangeAt(0), quote = sel.toString().trim();
+    if(quote.length < 2) return;
+    const startEl = range.startContainer.nodeType === 3 ? range.startContainer.parentElement : range.startContainer;
+    const section = startEl.closest('main section');
+    if(!section || startEl.closest('#plan,.calc,.qz,svg') || range.startContainer.nodeType !== 3){ toast('Hãy bôi đen phần chữ trong nội dung tài liệu.'); return; }
+    const nodes = textNodes(section), txt = fullText(nodes);
+    let s = offsetOf(nodes, range.startContainer, range.startOffset);
+    const raw = sel.toString(); const lead = raw.length - raw.trimStart().length; s = s < 0 ? -1 : s + lead;
+    if(s < 0 || txt.substr(s, quote.length) !== quote){ s = txt.indexOf(quote); }
+    if(s < 0){ toast('Đoạn chọn quá phức tạp, hãy chọn đoạn ngắn hơn trong một khối chữ.'); return; }
+    showPop(range, section.id, quote.slice(0, 500), txt.slice(Math.max(0, s - 30), s), txt.slice(s + quote.length, s + quote.length + 30));
+  }
+
+  // ---- wiring ----
+  function setMode(v){ mode = v; document.body.classList.toggle('cmt-on', v); $('cmtMode').classList.toggle('on', v); $('cmtMode').setAttribute('aria-pressed', v); if(!v) closePop(); else toast('Bôi đen đoạn chữ cần góp ý.'); }
+  $('cmtMode').onclick = () => setMode(!mode);
+  $('cmtOff').onclick = () => setMode(false);
+  $('cmtOpen').onclick = () => { refresh(); openPanel(); };
+  $('cmtClose').onclick = () => { $('cmtPanel').classList.remove('open'); active = null; document.querySelectorAll('mark.cmt-hl.act').forEach(m => m.classList.remove('act')); };
+  document.querySelector('.cmt-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; filter = b.dataset.f; syncTabs(); render(); });
+  document.addEventListener('mouseup', e => { if(e.target.closest && e.target.closest('.cmt-pop,.cmt-panel,.cmt-fab')) return; setTimeout(onSelect, 10); });
+  document.addEventListener('touchend', e => { if(e.target.closest && e.target.closest('.cmt-pop,.cmt-panel,.cmt-fab')) return; setTimeout(onSelect, 300); });
+  document.addEventListener('click', e => {
+    const m = e.target.closest('mark.cmt-hl'); if(m && !window.getSelection().toString()){ e.preventDefault(); openPanel(m.dataset.id); return; }
+    const go = e.target.closest('[data-go]'); if(go){ const mk = document.querySelector(`mark.cmt-hl[data-id="${CSS.escape(go.dataset.go)}"]`); if(mk) mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); else toast('Đoạn được bình luận đã thay đổi hoặc bình luận đã xử lý.'); return; }
+    const rp = e.target.closest('[data-rep]'); if(rp){ rp.closest('.cmt-th').classList.toggle('replying'); const ta = rp.closest('.cmt-th').querySelector('textarea'); if(ta) ta.focus(); return; }
+    const rs = e.target.closest('[data-res]'); if(rs){ const id = rs.dataset.res, c = items.find(x => x.id === id); setResolved(id, !c.resolved).then(() => { paint(); render(); }).catch(er => toast(er.message)); return; }
+    const sd = e.target.closest('[data-send]'); if(sd){
+      const th = sd.closest('.cmt-th'), body = th.querySelector('textarea').value.trim(); if(!body) return;
+      let n = getName(); if(!n){ n = (prompt('Họ tên của bạn') || '').trim(); if(!n) return; setName(n); }
+      const parent = items.find(x => x.id === sd.dataset.send);
+      add({ section: parent.section, quote: null, prefix: null, suffix: null, author: n, body, parent_id: parent.id }).then(render).catch(er => toast(er.message));
+    }
+  });
+  refresh();
+  if(remote) setInterval(() => { if(!pop) refresh(); }, 60000);
+})();
+</script>
+</body>
+</html>
